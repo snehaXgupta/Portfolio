@@ -1,82 +1,63 @@
 /* ==========================================================================
-   SUPER MARIO BROS PIXEL DESIGN SYSTEM
-   Authentic NES 8-Bit Overworld Theme
+   SOPHISTICATED CYBER-PIXEL & RETRO-TECH DESIGN SYSTEM
+   Serious Engineering Credibility + Creative Retro Hardware Aesthetic
    ========================================================================== */
 
-/* Import NES & Pixel Google Fonts + Clean Sans for Body Readability */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+/* Typography */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap');
 
-/* Core Custom CSS Properties (Super Mario NES Color Palette) */
 :root {
-  /* Super Mario Iconic Palette */
-  --mario-sky: #5c94fc;
-  --mario-sky-light: #7daaff;
-  --mario-sky-dark: #3a6bd4;
-  --mario-sky-pale: #e8f0fe;
+  /* Obsidian & Deep Charcoal Surfaces (Sleek, Anti-Glare, Easy on Eyes) */
+  --bg-deep: #0b0d13;
+  --bg-canvas: #0f121a;
+  --bg-card: #141824;
+  --bg-card-hover: #191e2e;
+  --bg-surface-alt: #1c2234;
+  --bg-badge: #1f2538;
 
-  --mario-brick: #c84c0c;
-  --mario-brick-dark: #802b00;
-  --mario-brick-light: #fc9838;
+  /* Refined Retro-Hardware Accents (Not cartoonish) */
+  --accent-gold: #f59e0b;
+  --accent-gold-glow: rgba(245, 158, 11, 0.2);
+  --accent-mint: #10b981;
+  --accent-mint-glow: rgba(16, 185, 129, 0.2);
+  --accent-crimson: #f43f5e;
+  --accent-crimson-hover: #e11d48;
+  --accent-cyan: #06b6d4;
 
-  --mario-question-yellow: #fcb040;
-  --mario-question-gold: #fcd800;
-  --mario-question-light: #ffe880;
+  /* High Legibility Text System */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-code: #cbd5e1;
 
-  --mario-pipe-green: #00a800;
-  --mario-pipe-green-light: #7ce434;
-  --mario-pipe-green-dark: #005000;
-  --mario-pipe-body: #008800;
+  /* Precision Borders & Tactile Geometry */
+  --border-subtle: #242a3d;
+  --border-strong: #363e58;
+  --border-focus: #f59e0b;
+  --pixel-shadow: 4px 4px 0 #050608;
+  --pixel-shadow-sm: 2px 2px 0 #050608;
+  --pixel-shadow-lg: 6px 6px 0 #050608;
 
-  --mario-red: #e52521;
-  --mario-red-dark: #9e1411;
-  --mario-red-light: #ff4844;
-
-  --mario-coin: #fcd800;
-  --mario-coin-shadow: #d88b00;
-
-  --mario-star: #ffd700;
-  --mario-star-glow: rgba(255, 215, 0, 0.45);
-
-  --pixel-black: #000000;
-  --pixel-white: #ffffff;
-  --pixel-parchment: #fffdf5;
-  --pixel-gray-light: #f4f4f4;
-
-  /* Typography */
+  /* Typography Stack */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --font-pixel: 'Press Start 2P', monospace;
   --font-pixel-sub: 'Silkscreen', monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-retro-code: 'VT323', monospace;
 
-  /* Text Colors */
-  --text-primary: #101010;
-  --text-secondary: #333333;
-  --text-muted: #666666;
-  --text-inverse: #ffffff;
+  /* Legacy Tokens */
+  --border-color: var(--border-subtle);
+  --bg-color: var(--bg-canvas);
+  --glass-border: var(--border-subtle);
+  --accent-lavender: var(--accent-gold);
+  --accent-lavender-dark: var(--accent-gold);
 
-  /* Pixel Shadows & Borders */
-  --pixel-border-width: 3px;
-  --pixel-border: 3px solid #000000;
-  --pixel-border-thick: 4px solid #000000;
-  --pixel-shadow: 4px 4px 0 #000000;
-  --pixel-shadow-sm: 2px 2px 0 #000000;
-  --pixel-shadow-lg: 6px 6px 0 #000000;
-  --pixel-shadow-pressed: inset 2px 2px 0 #000000;
-
-  /* Border & Legacy Compatibility Tokens */
-  --border-color: #000000;
-  --bg-color: var(--mario-sky);
-  --glass-border: #000000;
-  --accent-lavender: var(--mario-pipe-green);
-  --accent-lavender-dark: var(--mario-pipe-green-dark);
-
-  /* Transitions */
-  --transition-fast: 0.12s ease;
-  --transition-smooth: 0.25s ease;
+  /* Animation Timings */
+  --transition-fast: 0.14s ease;
+  --transition-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base Styles & Reset */
+/* Base Reset & Global Styles */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -85,11 +66,18 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 140px;
+  scroll-padding-top: 130px;
+  background-color: var(--bg-deep);
 }
 
 body {
-  background-color: var(--mario-sky);
+  background-color: var(--bg-deep);
+  /* Elegant technical dot-matrix background */
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 19, 0.95), #0b0d13 80%);
+  background-size: 24px 24px, 100% 100%;
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -98,98 +86,43 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Pixel Scrollbar */
+/* Sleek Cyber Scrollbar */
 ::-webkit-scrollbar {
-  width: 14px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
-  border-left: 2px solid #333333;
+  background: var(--bg-deep);
+  border-left: 1px solid var(--border-subtle);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--mario-question-yellow);
-  border: 2px solid #000000;
+  background: var(--border-strong);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--mario-coin);
-}
-
-/* Floating Pixel Clouds Layer */
-.mario-clouds-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.pixel-cloud {
-  position: absolute;
-  background: url('../../images/mario/cloud.svg') no-repeat center / contain;
-  image-rendering: pixelated;
-  opacity: 0.85;
-}
-
-.cloud-p1 {
-  top: 110px;
-  left: -160px;
-  width: 140px;
-  height: 80px;
-  animation: floatCloud 52s linear infinite;
-}
-
-.cloud-p2 {
-  top: 280px;
-  left: -200px;
-  width: 200px;
-  height: 110px;
-  animation: floatCloud 78s linear infinite 14s;
-}
-
-.cloud-p3 {
-  top: 550px;
-  left: -140px;
-  width: 160px;
-  height: 90px;
-  animation: floatCloud 64s linear infinite 28s;
-}
-
-.cloud-p4 {
-  top: 880px;
-  left: -180px;
-  width: 150px;
-  height: 85px;
-  animation: floatCloud 85s linear infinite 8s;
-}
-
-@keyframes floatCloud {
-  0% { transform: translateX(-220px); }
-  100% { transform: translateX(calc(100vw + 260px)); }
+  background: var(--accent-gold);
 }
 
 /* ==========================================================================
-   TOP RETRO NES MARIO ARCADE HUD
+   TOP TELEMETRY & SYSTEM STATUS HUD
    ========================================================================== */
 .mario-hud {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 40px;
-  background: #000000;
-  color: #ffffff;
+  height: 38px;
+  background: #07090e;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 30px;
-  font-family: var(--font-pixel);
+  padding: 0 32px;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   z-index: 1200;
-  border-bottom: 3px solid #000000;
 }
 
 .hud-item {
@@ -199,41 +132,37 @@ body {
 }
 
 .hud-label {
-  color: #fc9838;
-}
-
-.hud-val {
-  color: #ffffff;
+  color: var(--accent-gold);
   font-weight: 700;
 }
 
-.coin-hud {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.hud-val {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
-.pixel-coin-icon {
-  width: 16px;
-  height: 16px;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-mint);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-mint);
   display: inline-block;
-  background: url('../../images/mario/coin.svg') no-repeat center / contain;
-  image-rendering: pixelated;
-  animation: coinFlash 1s steps(2) infinite;
+  animation: pulseLive 2s infinite;
 }
 
-@keyframes coinFlash {
+@keyframes pulseLive {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(0.92); }
+  50% { opacity: 0.5; transform: scale(0.85); }
 }
 
 .hud-sfx-btn {
-  background: #1c1c1c;
-  border: 2px solid #555555;
-  color: #ffffff;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  padding: 4px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 10px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -242,13 +171,9 @@ body {
 }
 
 .hud-sfx-btn:hover {
-  background: #2a2a2a;
-  border-color: var(--mario-question-yellow);
-  color: var(--mario-question-yellow);
-}
-
-.hud-sfx-btn:active {
-  transform: translate(1px, 1px);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: var(--bg-card-hover);
 }
 
 /* ==========================================================================
@@ -256,51 +181,49 @@ body {
    ========================================================================== */
 .navbar {
   position: fixed;
-  top: 40px;
+  top: 38px;
   left: 0;
   right: 0;
-  height: 72px;
-  background: rgba(92, 148, 252, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 4px solid #000000;
+  height: 70px;
+  background: rgba(11, 13, 19, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
   z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 40px;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
 }
 
 .logo a {
-  font-family: var(--font-pixel);
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
   letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 3px 3px 0 #000000, -1px -1px 0 #000000, 1px -1px 0 #000000;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: transform var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .logo a:hover {
-  transform: translateY(-2px);
-  color: var(--mario-question-light);
+  color: var(--accent-gold);
 }
 
 .mario-logo-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px var(--accent-gold-glow));
 }
 
-/* Central Floating Nav Pill */
+/* Central Floating Nav Container */
 .nav-pill-container {
   display: flex;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  background: rgba(20, 24, 36, 0.7);
+  border: 1px solid var(--border-subtle);
   padding: 4px 6px;
   align-items: center;
 }
@@ -312,12 +235,12 @@ body {
 }
 
 .nav-links a {
-  font-family: var(--font-pixel-sub);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #000000;
-  padding: 6px 12px;
-  border: 2px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border: 1px solid transparent;
   transition: all var(--transition-fast);
   display: flex;
   align-items: center;
@@ -325,25 +248,24 @@ body {
 }
 
 .nav-links a i {
-  font-size: 0.82rem;
-  color: var(--mario-brick);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  background: var(--mario-question-yellow);
-  color: #000000;
-  border-color: #000000;
-  box-shadow: 2px 2px 0 #000000;
-  transform: translate(-1px, -1px);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .nav-links a:hover i,
 .nav-links a.active i {
-  color: #000000;
+  color: var(--accent-gold);
 }
 
-/* Right-side Social Icons */
+/* Right Social Links */
 .nav-socials {
   display: flex;
   align-items: center;
@@ -353,59 +275,51 @@ body {
 .nav-socials a {
   width: 38px;
   height: 38px;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  color: #000000;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
   transition: all var(--transition-fast);
 }
 
 .nav-socials a:hover {
-  background: var(--mario-pipe-green);
-  color: #ffffff;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--accent-gold-glow);
 }
 
-.nav-socials a:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #000000;
-}
-
-/* Mobile Nav Toggle */
 .nav-toggle {
   display: none;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
-  color: #000000;
-  font-size: 1.4rem;
-  padding: 4px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  padding: 4px 12px;
   cursor: pointer;
-  font-weight: 800;
 }
 
 /* ==========================================================================
-   BUTTONS (AUTHENTIC NES 8-BIT 3D BLOCKS)
+   BUTTONS (CYBER-PIXEL TACTILE)
    ========================================================================== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 22px;
-  background: var(--mario-red);
-  color: #ffffff;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  padding: 12px 24px;
+  background: var(--accent-gold);
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  border: 2px solid #000000;
+  box-shadow: var(--pixel-shadow);
   border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -414,31 +328,31 @@ body {
 }
 
 .btn-primary:hover {
-  background: var(--mario-red-light);
+  background: #fbbd23;
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #000000;
-  color: #ffffff;
+  box-shadow: var(--pixel-shadow-lg);
+  color: #000000;
 }
 
 .btn-primary:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #000000;
+  box-shadow: var(--pixel-shadow-sm);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 22px;
-  background: var(--mario-pipe-green);
-  color: #ffffff;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  padding: 12px 24px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--pixel-shadow);
   border-radius: 0;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -446,25 +360,15 @@ body {
 }
 
 .btn-secondary:hover {
-  background: var(--mario-pipe-green-light);
-  color: #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--text-primary);
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #000000;
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 .btn-secondary:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #000000;
-}
-
-.btn-coin {
-  background: var(--mario-question-yellow);
-  color: #000000;
-}
-
-.btn-coin:hover {
-  background: var(--mario-question-light);
-  color: #000000;
+  box-shadow: var(--pixel-shadow-sm);
 }
 
 /* ==========================================================================
@@ -473,186 +377,127 @@ body {
 main {
   max-width: 1140px;
   width: 90%;
-  margin: 130px auto 40px;
+  margin: 120px auto 40px;
   position: relative;
   z-index: 1;
 }
 
 section {
-  padding: 60px 0;
+  padding: 70px 0;
   position: relative;
 }
 
-/* Section Header Tags & Titles */
 .section-tag {
-  font-family: var(--font-pixel);
-  font-size: 0.7rem;
-  color: #ffffff;
-  background: #000000;
-  border-left: 5px solid var(--mario-coin);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.08);
+  border-left: 3px solid var(--accent-gold);
   padding: 6px 14px;
   display: inline-block;
-  box-shadow: 3px 3px 0 var(--mario-brick-dark);
   letter-spacing: 0.08em;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   text-transform: uppercase;
 }
 
 .section-title {
-  font-family: var(--font-pixel);
-  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
-  line-height: 1.45;
-  color: #ffffff;
-  text-shadow: 3px 3px 0 #000000, -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
   margin-bottom: 24px;
 }
 
 /* ==========================================================================
-   HERO SECTION (SUPER MARIO WORLD 1-1)
+   HERO SECTION (CYBER-RETRO SYSTEM TERMINAL)
    ========================================================================== */
 .hero {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
   align-items: center;
   text-align: center;
-  padding: 40px 0 50px;
+  padding: 50px 0 60px;
 }
 
 .hero-world-badge {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 18px;
-  background: #000000;
-  color: var(--mario-coin);
-  font-family: var(--font-pixel);
-  font-size: 0.75rem;
-  border: 3px solid var(--mario-coin);
-  box-shadow: 4px 4px 0 #000000;
-}
-
-.hero-world-badge i {
-  color: var(--mario-coin);
-  animation: coinSpin 1.2s steps(4) infinite;
+  padding: 6px 16px;
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--accent-mint);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  letter-spacing: 0.04em;
 }
 
 .hero-title {
-  font-family: var(--font-pixel);
-  font-size: clamp(1.8rem, 4.2vw, 3.2rem);
-  line-height: 1.25;
-  color: #ffffff;
-  text-shadow: 4px 4px 0 #000000, -2px -2px 0 #000000, 2px -2px 0 #000000, -2px 2px 0 #000000;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
 }
 
 .hero-subtitle {
-  font-family: var(--font-pixel-sub);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  color: #000000;
-  background: var(--mario-question-light);
-  padding: 6px 18px;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
-  font-weight: 700;
-  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--accent-gold);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
+/* Hero Terminal Box (Clean, High Credibility Engineering Spec) */
 .hero-desc-box {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
-  padding: 22px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--border-strong);
+  box-shadow: var(--pixel-shadow);
+  padding: 24px 30px;
   max-width: 820px;
-  margin: 6px auto;
+  margin: 4px auto;
   position: relative;
+  text-align: left;
 }
+
+.terminal-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--border-strong);
+}
+
+.terminal-dot:nth-child(1) { background: #f43f5e; }
+.terminal-dot:nth-child(2) { background: #f59e0b; }
+.terminal-dot:nth-child(3) { background: #10b981; }
 
 .hero-desc {
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  font-weight: 500;
-}
-
-/* Interactive Mario Mystery & Brick Blocks in Hero */
-.hero-blocks-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 12px 0 6px;
-  position: relative;
-}
-
-.mario-interactive-block {
-  width: 48px;
-  height: 48px;
-  cursor: pointer;
-  display: inline-block;
-  position: relative;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  image-rendering: pixelated;
-  user-select: none;
-  transition: transform var(--transition-fast);
-}
-
-.mario-interactive-block:hover {
-  transform: translateY(-4px) scale(1.08);
-}
-
-.mario-interactive-block.question {
-  background-image: url('../../images/mario/question-block.svg');
-}
-
-.mario-interactive-block.brick {
-  background-image: url('../../images/mario/brick-block.svg');
-}
-
-.mario-interactive-block.bump {
-  animation: blockBounce 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-}
-
-@keyframes blockBounce {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-18px); }
-  100% { transform: translateY(0); }
-}
-
-/* Floating Coin & Score popups */
-.floating-coin-effect {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  background: url('../../images/mario/coin.svg') no-repeat center / contain;
-  image-rendering: pixelated;
-  pointer-events: none;
-  animation: floatCoin 0.65s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
-  z-index: 100;
-}
-
-.floating-score-effect {
-  position: absolute;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  color: #ffffff;
-  text-shadow: 2px 2px 0 #000000;
-  pointer-events: none;
-  animation: floatScore 0.8s ease-out forwards;
-  z-index: 101;
-}
-
-@keyframes floatCoin {
-  0% { transform: translateY(0) scale(0.8); opacity: 1; }
-  55% { transform: translateY(-46px) scale(1.2); opacity: 1; }
-  100% { transform: translateY(-70px) scale(0.9); opacity: 0; }
-}
-
-@keyframes floatScore {
-  0% { transform: translateY(-8px); opacity: 1; }
-  100% { transform: translateY(-50px); opacity: 0; }
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.7;
 }
 
 .hero-meta-pills {
@@ -668,38 +513,37 @@ section {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
-  font-family: var(--font-pixel-sub);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
   transition: all var(--transition-fast);
   text-decoration: none;
 }
 
 .meta-pill i {
-  color: var(--mario-red);
+  color: var(--accent-gold);
 }
 
 .meta-pill:hover {
-  background: var(--mario-question-yellow);
-  color: #000000;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+  transform: translateY(-2px);
 }
 
 .hero-actions {
   display: flex;
   gap: 14px;
-  margin-top: 14px;
+  margin-top: 10px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 /* ==========================================================================
-   ABOUT SECTION (WORLD 1-1: CHARACTER SHEET & STATS)
+   ABOUT SECTION
    ========================================================================== */
 .about-container {
   display: grid;
@@ -709,10 +553,11 @@ section {
 }
 
 .about-details {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 7px 7px 0 #000000;
-  padding: 34px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-gold);
+  box-shadow: var(--pixel-shadow);
+  padding: 36px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -720,63 +565,60 @@ section {
 
 .about-text {
   color: var(--text-secondary);
-  font-size: 1.02rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .about-text strong {
-  color: #000000;
-  background: #ffeaa7;
-  padding: 0 4px;
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .about-avatar-wrapper {
-  background: var(--mario-parchment);
-  border: 4px solid #000000;
-  box-shadow: 7px 7px 0 #000000;
-  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--pixel-shadow);
+  padding: 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  text-align: center;
 }
 
 .about-avatar {
   width: 100%;
   max-width: 240px;
-  border: 4px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--pixel-shadow-sm);
   object-fit: cover;
   display: block;
 }
 
 .avatar-card-overlay {
-  margin-top: 18px;
+  margin-top: 20px;
   width: 100%;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
-  padding: 14px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  text-align: left;
+  gap: 8px;
 }
 
 .avatar-card-overlay strong {
-  font-family: var(--font-pixel);
-  font-size: 0.85rem;
-  color: var(--mario-red);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .avatar-stat-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
-  border-bottom: 1px dashed #cccccc;
-  padding: 3px 0;
-  font-family: var(--font-pixel-sub);
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 4px 0;
+  font-family: var(--font-mono);
 }
 
 .avatar-stat-label {
@@ -784,30 +626,31 @@ section {
 }
 
 .avatar-stat-val {
-  font-weight: 700;
-  color: #000000;
+  font-weight: 600;
+  color: var(--accent-gold);
 }
 
 /* ==========================================================================
-   EXPERIENCE & EDUCATION (WORLD 1-2: QUEST LOG)
+   EXPERIENCE SECTION (PRODUCTION TIMELINE)
    ========================================================================== */
 .journey-group {
   margin-bottom: 40px;
 }
 
 .journey-group-title {
-  font-family: var(--font-pixel);
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #ffffff;
-  text-shadow: 2px 2px 0 #000000;
+  color: var(--text-primary);
 }
 
 .journey-group-title i {
-  color: var(--mario-question-yellow);
+  color: var(--accent-gold);
+  font-size: 1rem;
 }
 
 .journey-grid {
@@ -817,66 +660,69 @@ section {
 }
 
 .timeline-card {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
-  padding: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--pixel-shadow);
+  padding: 30px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .timeline-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 #000000;
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 .timeline-badge {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  background: var(--mario-pipe-green);
-  color: #ffffff;
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  top: 22px;
+  right: 22px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-mint);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
   padding: 4px 10px;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .timeline-header h4 {
-  font-family: var(--font-pixel-sub);
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--text-primary);
   margin-bottom: 6px;
-  padding-right: 80px;
+  padding-right: 90px;
 }
 
 .timeline-company {
   display: block;
-  font-family: var(--font-pixel-sub);
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--mario-brick);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-gold);
   margin-bottom: 4px;
 }
 
 .timeline-date {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .timeline-summary {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   margin-bottom: 12px;
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .timeline-bullets {
@@ -888,21 +734,25 @@ section {
 
 .timeline-bullets li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 20px;
   font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .timeline-bullets li::before {
-  content: "🍄";
+  content: "▸";
   position: absolute;
   left: 0;
-  font-size: 0.95rem;
-  line-height: 1.3;
+  color: var(--accent-gold);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
-/* Expandable Additional Points in Simpel card */
+.timeline-bullets li strong {
+  color: var(--text-primary);
+}
+
 .timeline-more-collapse {
   max-height: 0;
   overflow: hidden;
@@ -919,12 +769,11 @@ section {
   position: absolute;
   bottom: 14px;
   right: 16px;
-  width: 36px;
-  height: 36px;
-  background: var(--mario-question-yellow);
-  border: 3px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  color: #000000;
+  width: 32px;
+  height: 32px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -934,18 +783,12 @@ section {
 }
 
 .timeline-arrow-btn:hover {
-  background: var(--mario-coin);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 #000000;
-}
-
-.timeline-arrow-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 #000000;
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }
 
 .timeline-arrow-btn .toggle-icon {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   transition: transform 0.25s ease;
 }
 
@@ -954,7 +797,7 @@ section {
 }
 
 /* ==========================================================================
-   SKILLS SECTION (WORLD 1-3: POWER-UPS & INVENTORY)
+   SKILLS SECTION (SYSTEM CAPABILITIES MATRIX)
    ========================================================================== */
 .skills-grid {
   display: grid;
@@ -964,19 +807,21 @@ section {
 }
 
 .skills-bento-card {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--pixel-shadow);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .skills-bento-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 #000000;
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 .bento-col-2 {
@@ -984,20 +829,21 @@ section {
 }
 
 .skills-bento-card h3 {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #000000;
-  margin-bottom: 18px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 2px solid #000000;
-  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
 }
 
 .skills-bento-card h3 i {
-  color: var(--mario-red);
+  color: var(--accent-gold);
+  font-size: 0.95rem;
 }
 
 .skills-list {
@@ -1008,26 +854,25 @@ section {
 
 .skill-tag {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 500;
   padding: 6px 12px;
-  background: #f5f5f5;
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  color: #000000;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-code);
   transition: all var(--transition-fast);
   cursor: default;
 }
 
 .skill-tag:hover {
-  background: var(--mario-question-yellow);
-  color: #000000;
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   PROJECTS SECTION (WORLD 1-4: FEATURED QUESTS & CASTLES)
+   PROJECTS SECTION (ENGINEERING SYSTEMS)
    ========================================================================== */
 .projects-container {
   display: grid;
@@ -1037,22 +882,25 @@ section {
 }
 
 .project-card {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
-  padding: 26px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-strong);
+  box-shadow: var(--pixel-shadow);
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 330px;
   cursor: pointer;
   position: relative;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .project-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 #000000;
+  background: var(--bg-card-hover);
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 .project-card-header {
@@ -1063,21 +911,21 @@ section {
 }
 
 .project-icon-box {
-  width: 48px;
-  height: 48px;
-  background: var(--mario-question-yellow);
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
+  width: 44px;
+  height: 44px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
-  font-size: 1.3rem;
+  color: var(--accent-gold);
+  font-size: 1.15rem;
+  transition: all var(--transition-fast);
 }
 
 .project-card:hover .project-icon-box {
-  background: var(--mario-coin);
-  transform: scale(1.05);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }
 
 .project-links-direct {
@@ -1086,50 +934,50 @@ section {
 }
 
 .project-btn-icon {
-  width: 38px;
-  height: 38px;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
-  font-size: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
   transition: all var(--transition-fast);
   z-index: 2;
 }
 
 .project-btn-icon:hover {
-  background: var(--mario-red);
-  color: #ffffff;
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }
 
 .project-badge-tag {
   display: inline-block;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
   text-transform: uppercase;
-  background: var(--mario-brick);
-  color: #ffffff;
-  border: 2px solid #000000;
-  padding: 4px 8px;
-  margin-bottom: 8px;
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 3px 8px;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
 }
 
 .project-card-body {
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .project-title {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--text-primary);
   margin-bottom: 8px;
+  letter-spacing: -0.02em;
 }
 
 .project-desc {
@@ -1142,15 +990,15 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .project-stack span {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #000000;
-  background: #f0f0f0;
-  border: 1px solid #000000;
+  font-size: 0.72rem;
+  color: var(--text-code);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   padding: 3px 8px;
 }
 
@@ -1159,24 +1007,20 @@ section {
   align-items: center;
   justify-content: space-between;
   padding-top: 14px;
-  border-top: 2px dashed #000000;
-  font-family: var(--font-pixel-sub);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--mario-brick);
-}
-
-.project-card:hover .project-card-cta {
-  color: var(--mario-red);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-gold);
 }
 
 .project-card:hover .project-card-cta i {
-  transform: translateX(5px);
+  transform: translateX(4px);
   transition: transform var(--transition-fast);
 }
 
 /* ==========================================================================
-   VOLUNTEERING & CERTS (WORLD 1-5: STAR POWER & TROPHIES)
+   VOLUNTEERING & CERTIFICATIONS
    ========================================================================== */
 .leadership-grid {
   display: grid;
@@ -1186,16 +1030,19 @@ section {
 }
 
 .leadership-card {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 6px 6px 0 #000000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-strong);
+  box-shadow: var(--pixel-shadow);
   padding: 30px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: all var(--transition-fast);
 }
 
 .leadership-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 #000000;
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 .leadership-card-clickable {
@@ -1208,28 +1055,28 @@ section {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: var(--mario-question-yellow);
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  color: #000000;
-  font-family: var(--font-pixel);
-  font-size: 0.65rem;
-  font-weight: 700;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   margin-bottom: 14px;
 }
 
 .leadership-title {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 1.35rem;
-  color: #000000;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .leadership-org {
-  font-family: var(--font-pixel-sub);
-  font-size: 0.88rem;
-  color: var(--mario-brick);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent-gold);
+  font-weight: 600;
   margin-bottom: 16px;
 }
 
@@ -1242,17 +1089,22 @@ section {
 
 .leadership-bullets li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 20px;
   font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .leadership-bullets li::before {
-  content: "⭐";
+  content: "✦";
   position: absolute;
   left: 0;
-  font-size: 0.9rem;
+  color: var(--accent-gold);
+  font-size: 0.85rem;
+}
+
+.leadership-bullets li strong {
+  color: var(--text-primary);
 }
 
 .leadership-card-cta {
@@ -1261,14 +1113,14 @@ section {
   justify-content: flex-end;
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 2px dashed #000000;
-  font-family: var(--font-pixel-sub);
-  font-size: 0.92rem;
-  color: var(--mario-red);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-gold);
 }
 
 .leadership-card-clickable:hover .leadership-card-cta i {
-  transform: translateX(5px);
+  transform: translateX(4px);
   transition: transform var(--transition-fast);
 }
 
@@ -1279,10 +1131,10 @@ section {
 }
 
 .cert-card {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 5px 5px 0 #000000;
-  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--pixel-shadow);
+  padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1290,9 +1142,10 @@ section {
 }
 
 .cert-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 7px 7px 0 #000000;
-  background: #fffdf5;
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--pixel-shadow-lg);
 }
 
 a.cert-card-link {
@@ -1302,10 +1155,10 @@ a.cert-card-link {
 }
 
 .cert-icon-box {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   background: #ffffff;
-  border: 3px solid #000000;
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1321,26 +1174,27 @@ a.cert-card-link {
 }
 
 .cert-info h4 {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .cert-info p {
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
 .cert-link-icon {
-  font-size: 0.75rem;
-  color: var(--mario-red);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
   margin-left: 4px;
 }
 
 /* ==========================================================================
-   CONTACT SECTION (WORLD 1-6: THE WARP ZONE)
+   CONTACT SECTION (DISPATCH INTERFACE)
    ========================================================================== */
 .contact-container {
   display: grid;
@@ -1350,9 +1204,10 @@ a.cert-card-link {
 }
 
 .contact-info {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 7px 7px 0 #000000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-gold);
+  box-shadow: var(--pixel-shadow);
   padding: 34px;
   display: flex;
   flex-direction: column;
@@ -1360,110 +1215,103 @@ a.cert-card-link {
 }
 
 .warp-zone-banner {
-  background: var(--mario-pipe-green);
-  color: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
-  padding: 12px 18px;
-  font-family: var(--font-pixel);
-  font-size: 0.8rem;
+  background: var(--bg-deep);
+  color: var(--accent-mint);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.warp-zone-banner img {
-  width: 24px;
-  height: 24px;
-  image-rendering: pixelated;
-}
-
 .contact-subtitle {
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.65;
 }
 
 .contact-details-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 4px;
 }
 
 .contact-detail-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #fbfbfb;
-  border: 2px solid #000000;
-  padding: 8px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 14px;
 }
 
 .contact-detail-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--mario-question-yellow);
-  border: 2px solid #000000;
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
-  font-size: 1rem;
+  color: var(--accent-gold);
+  font-size: 0.95rem;
   flex-shrink: 0;
 }
 
 .detail-label {
   display: block;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  color: var(--mario-brick);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
   text-transform: uppercase;
 }
 
 .detail-val {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #000000;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
   text-decoration: none;
 }
 
 a.detail-val:hover {
-  color: var(--mario-red);
+  color: var(--accent-gold);
 }
 
 .socials-list {
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .social-item {
-  width: 44px;
-  height: 44px;
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
+  width: 42px;
+  height: 42px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
-  color: #000000;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
   transition: all var(--transition-fast);
 }
 
 .social-item:hover {
-  background: var(--mario-red);
-  color: #ffffff;
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #000000;
+  background: var(--bg-surface-alt);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-2px);
 }
 
 .contact-form {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 7px 7px 0 #000000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-gold);
+  box-shadow: var(--pixel-shadow);
   padding: 34px;
   display: flex;
   flex-direction: column;
@@ -1477,48 +1325,48 @@ a.detail-val:hover {
 }
 
 .form-group label {
-  font-family: var(--font-pixel-sub);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .form-group input,
 .form-group textarea {
-  background: #ffffff;
-  border: 3px solid #000000;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   padding: 12px 14px;
-  color: #000000;
+  color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   outline: none;
   transition: all var(--transition-fast);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  background: #fffdf5;
-  border-color: var(--mario-red);
-  box-shadow: 3px 3px 0 var(--mario-red);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 1px var(--accent-gold);
+  background: #11141e;
 }
 
 .contact-form .btn-primary {
   width: 100%;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 0.82rem;
   padding: 14px 20px;
 }
 
 /* ==========================================================================
-   MODALS (NES BOSS ROOM / ITEM CHEST DIALOG BOX)
+   MODALS (DARK SYSTEM TERMINAL SCREEN)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(5, 7, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -1535,18 +1383,18 @@ a.detail-val:hover {
 }
 
 .modal-container {
-  background: #ffffff;
-  border: 5px solid #000000;
-  box-shadow: 10px 10px 0 #000000;
-  border-radius: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent-gold);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   max-width: 680px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   padding: 36px;
   position: relative;
-  transform: scale(0.95);
-  transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transform: scale(0.96);
+  transition: transform 0.2s ease;
 }
 
 .modal-backdrop.open .modal-container {
@@ -1557,13 +1405,12 @@ a.detail-val:hover {
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 40px;
-  height: 40px;
-  border: 3px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  background: var(--mario-red);
-  color: #ffffff;
-  font-size: 1.5rem;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1573,9 +1420,9 @@ a.detail-val:hover {
 }
 
 .modal-close-btn:hover {
-  background: var(--mario-red-dark);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #000000;
+  background: var(--accent-crimson);
+  color: #ffffff;
+  border-color: var(--accent-crimson);
 }
 
 .modal-header {
@@ -1584,64 +1431,67 @@ a.detail-val:hover {
   gap: 16px;
   margin-bottom: 24px;
   padding-right: 44px;
-  border-bottom: 3px solid #000000;
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 16px;
 }
 
 .modal-icon-badge {
-  width: 54px;
-  height: 54px;
-  background: var(--mario-question-yellow);
-  border: 3px solid #000000;
-  box-shadow: 3px 3px 0 #000000;
+  width: 50px;
+  height: 50px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #000000;
-  font-size: 1.5rem;
+  color: var(--accent-gold);
+  font-size: 1.4rem;
   flex-shrink: 0;
 }
 
 .modal-category {
-  font-family: var(--font-pixel);
-  font-size: 0.65rem;
-  color: var(--mario-brick);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   display: block;
   margin-bottom: 4px;
 }
 
 .modal-title {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .modal-body {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
 }
 
 .modal-section h4 {
-  font-family: var(--font-pixel-sub);
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .modal-section h4 i {
-  color: var(--mario-brick);
+  color: var(--accent-gold);
+  font-size: 0.9rem;
 }
 
 .modal-description {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.65;
+  font-size: 0.94rem;
+  line-height: 1.7;
 }
 
 .modal-tags {
@@ -1652,13 +1502,12 @@ a.detail-val:hover {
 
 .modal-tag-pill {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  background: #f0f0f0;
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
-  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-code);
 }
 
 .modal-highlights {
@@ -1670,25 +1519,25 @@ a.detail-val:hover {
 
 .modal-highlights li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 20px;
   font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .modal-highlights li::before {
-  content: "⭐";
+  content: "▸";
   position: absolute;
   left: 0;
-  font-size: 0.88rem;
+  color: var(--accent-gold);
 }
 
 .modal-footer {
   display: flex;
   gap: 12px;
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 3px solid #000000;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
 }
 
@@ -1701,7 +1550,7 @@ a.detail-val:hover {
   text-align: center;
   margin: 0 auto;
   max-width: 740px;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.65;
 }
 
@@ -1713,9 +1562,8 @@ a.detail-val:hover {
 }
 
 .gallery-photo-card {
-  background: #ffffff;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #000000;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1723,15 +1571,15 @@ a.detail-val:hover {
 }
 
 .gallery-photo-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 #000000;
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .gallery-img-wrap {
   width: 100%;
   aspect-ratio: 16 / 11;
-  background: #eeeeee;
-  border-bottom: 2px solid #000000;
+  background: #111;
+  border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
@@ -1750,70 +1598,60 @@ a.detail-val:hover {
 }
 
 .gallery-caption h5 {
-  font-family: var(--font-pixel-sub);
+  font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 700;
-  color: #000000;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .gallery-caption h5 i {
-  color: var(--mario-brick);
+  color: var(--accent-gold);
 }
 
 .gallery-caption p {
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
-   FOOTER (GROUND BRICK STRIP & COURSE CLEAR)
+   FOOTER (CLEAN ENGINEERING STATUS)
    ========================================================================== */
-.mario-ground-strip {
-  width: 100%;
-  height: 48px;
-  background-image: url('../../images/mario/ground.svg');
-  background-repeat: repeat-x;
-  background-size: 32px 32px;
-  image-rendering: pixelated;
-  border-top: 4px solid #000000;
-}
-
 footer {
-  background: #000000;
-  color: #ffffff;
-  border-top: 4px solid #000000;
-  padding: 30px 20px;
+  background: #07090e;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding: 32px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
   text-align: center;
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 .footer-status {
-  color: var(--mario-coin);
+  color: var(--accent-mint);
   display: flex;
   align-items: center;
   gap: 8px;
+  font-weight: 600;
 }
 
 .footer-quote {
-  font-size: 0.65rem;
-  color: #aaaaaa;
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 /* Scroll Reveal Elements */
 .reveal-el {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .reveal-el.active {
@@ -1848,10 +1686,10 @@ footer {
 
 @media (max-width: 768px) {
   .mario-hud {
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     padding: 0 14px;
   }
-  .hud-item:not(.coin-hud):not(.sound-toggle-wrap):not(#hud-score-item) {
+  .hud-item:not(#hud-score-item):not(.sound-toggle-wrap) {
     display: none;
   }
   .nav-pill-container {
@@ -1861,14 +1699,14 @@ footer {
     display: flex !important;
     flex-direction: column;
     position: absolute;
-    top: 70px;
+    top: 68px;
     left: 14px;
     right: 14px;
-    background: #ffffff;
-    border: 4px solid #000000;
-    box-shadow: 6px 6px 0 #000000;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
     padding: 16px;
     z-index: 1001;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
   }
   .nav-links {
     flex-direction: column;

@@ -1,18 +1,18 @@
 /* ==========================================================================
-   SUPER MARIO BROS RETRO 8-BIT CLIENT INTERACTIVITY & AUDIO SYNTHESIZER
+   CYBER-PIXEL CLIENT INTERACTION CONTROLLER & HAPTIC AUDIO
    Sneha Gupta Portfolio
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================================================
-  // 1. Web Audio API Retro 8-bit Sound Synthesizer (0ms Latency, 0 External Files)
+  // 1. Web Audio Subtle Micro-Haptics (Default: OFF for office/recruiter politeness)
   // ==========================================================================
-  class RetroAudio {
+  class CyberAudio {
     constructor() {
       this.ctx = null;
-      // SFX enabled by default; respect user setting in localStorage
-      this.enabled = localStorage.getItem('mario_sfx_enabled') !== 'false';
+      // Default to OFF for a quiet, professional browsing experience
+      this.enabled = localStorage.getItem('sfx_enabled') === 'true';
     }
 
     init() {
@@ -27,15 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toggle() {
       this.enabled = !this.enabled;
-      localStorage.setItem('mario_sfx_enabled', this.enabled);
+      localStorage.setItem('sfx_enabled', this.enabled ? 'true' : 'false');
       if (this.enabled) {
-        this.playCoin();
+        this.playChime();
       }
       return this.enabled;
     }
 
-    // Classic NES Super Mario Bros Coin Sound: B5 (987.77 Hz) -> E6 (1318.51 Hz)
-    playCoin() {
+    // Soft UI Click (Subtle mechanical key click, 35ms)
+    playClick() {
       if (!this.enabled) return;
       this.init();
       if (!this.ctx) return;
@@ -44,75 +44,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
 
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(987.77, now);
-        osc.frequency.setValueAtTime(1318.51, now + 0.08);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
 
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.setValueAtTime(0.14, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.42);
-      } catch (e) {
-        // AudioContext silent fail
-      }
-    }
-
-    // Classic Mario Jump: Upward pitch bend (140 Hz -> 580 Hz)
-    playJump() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(140, now);
-        osc.frequency.exponentialRampToValueAtTime(580, now + 0.16);
-
-        gain.gain.setValueAtTime(0.11, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.16);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.035);
 
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.16);
+        osc.stop(now + 0.035);
       } catch (e) {}
     }
 
-    // Power-Up Arpeggio: Rapid ascending notes
-    playPowerup() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      try {
-        const notes = [330, 392, 523, 587, 659, 784, 880, 1046];
-        notes.forEach((freq, idx) => {
-          const now = this.ctx.currentTime + idx * 0.05;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(freq, now);
-
-          gain.gain.setValueAtTime(0.1, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.08);
-        });
-      } catch (e) {}
-    }
-
-    // Pipe / Warp Enter: Descending tone
-    playPipe() {
+    // Gentle Accent Chime
+    playChime() {
       if (!this.enabled) return;
       this.init();
       if (!this.ctx) return;
@@ -122,45 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const gain = this.ctx.createGain();
 
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(360, now);
-        osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1174, now + 0.06);
 
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.22);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      } catch (e) {}
-    }
-
-    // Block Thud / Bump
-    playBump() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(200, now);
-        osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
-
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
 
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.1);
+        osc.stop(now + 0.25);
       } catch (e) {}
     }
   }
 
-  const marioAudio = new RetroAudio();
+  const cyberAudio = new CyberAudio();
 
   // Audio Toggle Button in HUD
   const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
@@ -173,130 +96,75 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (sfxToggleBtn) {
-    updateSfxButtonUI(marioAudio.enabled);
+    updateSfxButtonUI(cyberAudio.enabled);
     sfxToggleBtn.addEventListener('click', () => {
-      const isEnabled = marioAudio.toggle();
+      const isEnabled = cyberAudio.toggle();
       updateSfxButtonUI(isEnabled);
     });
   }
 
 
   // ==========================================================================
-  // 2. Interactive Mystery & Brick Blocks (Hero Section)
+  // 2. Dynamic HUD Section Tracking (Scroll Spy)
   // ==========================================================================
-  let currentScore = 84200;
-  let currentCoins = 99;
-  const hudScore = document.getElementById('hud-score');
-  const hudCoins = document.getElementById('hud-coins');
-
-  const interactiveBlocks = document.querySelectorAll('.mario-interactive-block');
-  interactiveBlocks.forEach(block => {
-    block.addEventListener('click', (e) => {
-      // Trigger upward bump animation
-      block.classList.remove('bump');
-      void block.offsetWidth; // Force reflow
-      block.classList.add('bump');
-
-      const isQuestion = block.classList.contains('question');
-
-      if (isQuestion) {
-        // Spawn bouncing coin animation
-        marioAudio.playCoin();
-
-        const rect = block.getBoundingClientRect();
-        const coin = document.createElement('div');
-        coin.className = 'floating-coin-effect';
-        coin.style.left = `${block.offsetLeft + 10}px`;
-        coin.style.top = `${block.offsetTop - 10}px`;
-        block.parentElement.appendChild(coin);
-
-        // Floating score popup (+200)
-        const scorePopup = document.createElement('div');
-        scorePopup.className = 'floating-score-effect';
-        scorePopup.textContent = '+200';
-        scorePopup.style.left = `${block.offsetLeft + 8}px`;
-        scorePopup.style.top = `${block.offsetTop - 15}px`;
-        block.parentElement.appendChild(scorePopup);
-
-        // Update score & coins
-        currentScore += 200;
-        currentCoins += 1;
-        if (hudScore) hudScore.textContent = `SNEHA ${String(currentScore).padStart(6, '0')}`;
-        if (hudCoins) hudCoins.innerHTML = `&times;${currentCoins}`;
-
-        setTimeout(() => {
-          coin.remove();
-          scorePopup.remove();
-        }, 800);
-      } else {
-        // Brick block bump
-        marioAudio.playBump();
-      }
-    });
-  });
-
-
-  // ==========================================================================
-  // 3. Dynamic HUD World Tracking (Scroll Spy)
-  // ==========================================================================
-  const hudWorld = document.getElementById('hud-world');
-  const worldMap = {
-    'home': '1-1',
-    'about': '1-1',
-    'experience': '1-2',
-    'skills': '1-3',
-    'projects': '1-4',
-    'certifications': '1-5',
-    'contact': '1-6'
+  const hudSection = document.getElementById('hud-section');
+  const sectionMap = {
+    'home': '// 00. ROOT',
+    'about': '// 01. PROFILE',
+    'experience': '// 02. EXPERIENCE',
+    'skills': '// 03. CAPABILITIES',
+    'projects': '// 04. SYSTEMS',
+    'certifications': '// 05. ACCREDITATIONS',
+    'contact': '// 06. DISPATCH'
   };
 
   const sections = document.querySelectorAll('section[id]');
-  const worldObserver = new IntersectionObserver((entries) => {
+  const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
-        if (hudWorld && worldMap[id]) {
-          hudWorld.textContent = worldMap[id];
+        if (hudSection && sectionMap[id]) {
+          hudSection.textContent = sectionMap[id];
         }
       }
     });
   }, {
-    threshold: 0.35
+    threshold: 0.3
   });
 
-  sections.forEach(section => worldObserver.observe(section));
+  sections.forEach(section => sectionObserver.observe(section));
 
 
   // ==========================================================================
-  // 4. Projects Data Store for Interactive Modal
+  // 3. Projects Data Store for Interactive Modal
   // ==========================================================================
   const projectsData = {
     'fraudlens': {
-      title: 'FraudLens | Fake Review Detection System',
+      title: 'FraudLens | Fake Review Detection Platform',
       category: 'AI & Natural Language Processing',
       icon: 'fa-solid fa-shield-halved',
-      desc: 'An AI-powered fake review detection system engineered to detect fraudulent and deceitful e-commerce customer feedback. The system extracts text features, analyzes sentiment discrepancies, and applies machine learning classification algorithms to safeguard marketplace credibility.',
+      desc: 'An AI-driven fake review detection engine engineered to classify deceptive e-commerce feedback. The platform extracts multi-dimensional linguistic signals, assesses sentiment polarity discrepancies, and leverages trained classification models to uphold marketplace trust.',
       stack: ['Python', 'NLP', 'Scikit-learn', 'NLTK', 'Flask', 'MySQL', 'BeautifulSoup', 'Chart.js'],
       highlights: [
-        'Trained and evaluated supervised ML classification pipelines to distinguish authentic reviews from synthetic/spam patterns.',
+        'Trained and evaluated supervised ML classification pipelines to distinguish authentic customer feedback from spam/synthetic patterns.',
         'Engineered custom NLP feature extractors incorporating TF-IDF, n-grams, sentiment polarity, and lexical diversity metrics.',
-        'Integrated automated web scraping crawlers (BeautifulSoup) for live product review retrieval and evaluation.',
-        'Built a clean Flask REST API backed by MySQL for persistent logging and verification telemetry.'
+        'Integrated automated web scraping crawlers (BeautifulSoup) for live product review extraction and validation.',
+        'Built a high-performance Flask REST API backed by MySQL for persistent logging and verification telemetry.'
       ],
       github: 'https://github.com/snehaXgupta/FraudLens'
     },
     'manager-agent': {
-      title: 'Manager Agent | AI Workforce & Analytics Suite',
+      title: 'Manager Agent | Autonomous AI Workforce Platform',
       category: 'Full-Stack & LLM Analytics Integration',
       icon: 'fa-solid fa-robot',
-      desc: 'A comprehensive workforce and operations management platform built with PHP Laravel and enhanced with local AI-driven analytics using Ollama and Meta\'s Llama 3.1 model. Facilitates automated task allocation, productivity analysis, and enterprise database synchronization.',
+      desc: 'An enterprise workforce and operations management platform built with PHP Laravel and integrated with local AI inference engines (Ollama running Meta\'s Llama 3.1). Facilitates automated task allocation, workload telemetry, and high-performance relational database synchronization.',
       stack: ['PHP', 'Laravel', 'MySQL', 'Oracle Database', 'PL/SQL', 'Ollama', 'Llama 3.1', 'Bootstrap', 'AJAX', 'jQuery'],
       highlights: [
-        'Engineered an end-to-end Laravel application covering requirements analysis, relational schema design, and modular MVC architecture.',
-        'Integrated local Ollama inference with Llama 3.1 for intelligent workforce reporting and automated summary generation.',
-        'Migrated core application schema to Oracle Database and developed custom PL/SQL stored procedures and triggers for optimized reporting logic.',
-        'Implemented responsive AJAX/jQuery UI components for real-time workload monitoring without page refreshes.',
-        'Deployed live production instance on Render cloud platform for real-time access and testing.'
+        'Architected an end-to-end Laravel application encompassing requirements analysis, normalized schema design, and modular MVC services.',
+        'Integrated local Ollama inference with Llama 3.1 for automated workforce telemetry and real-time manager workload intelligence.',
+        'Migrated core application schema to Oracle Database, writing custom PL/SQL stored procedures and triggers for audit logging.',
+        'Implemented asynchronous AJAX/jQuery UI components for live monitoring without page reloads.',
+        'Deployed production-ready cloud instance on Render for client evaluation and testing.'
       ],
       github: 'https://github.com/snehaXgupta/manager-agent',
       live: 'https://manager-agent-gedj.onrender.com/'
@@ -305,35 +173,35 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Prahari | Secure Transit & Inventory Sentinel',
       category: 'Production Full-Stack Web Application',
       icon: 'fa-solid fa-map-location-dot',
-      desc: 'A production-grade journey tracking and inventory management platform developed at Simpel Techlabs. Features robust Role-Based Access Control (RBAC), multi-role security checkpoints, and real-time SMS notification gateways for mission-critical operations.',
+      desc: 'A mission-critical journey tracking and inventory sentinel platform built at Simpel Techlabs. Features granular Role-Based Access Control (RBAC), multi-role security checkpoints, and real-time SMS notification gateways for industrial asset transit.',
       stack: ['PHP', 'Laravel', 'MySQL', 'Leaflet JS', 'REST APIs', 'SMS Gateway', 'Bootstrap', 'RBAC Security'],
       highlights: [
-        'Built and deployed end-to-end full-stack modules with secure authentication and granular role-based permissions.',
-        'Integrated live transit telemetry, map visualization using Leaflet JS, and real-time coordinate logging.',
-        'Connected transactional SMS notification gateways for instant delivery alerts and incident notifications.',
-        'Optimized backend SQL queries and indexing, significantly reducing response latency under multi-tenant load.'
+        'Engineered full-stack journey tracking modules with multi-tier role-based authentication and secure session management.',
+        'Integrated real-time transit telemetry, spatial map visualization via Leaflet JS, and coordinate persistence.',
+        'Connected transactional SMS notification gateways for instant delivery alerts and checkpoint incident updates.',
+        'Optimized backend SQL query execution plans and database indexing, minimizing response latency under concurrent load.'
       ],
       github: 'https://github.com/snehaXgupta/prahari-01'
     },
     'anantadrive': {
-      title: 'AnantaDrive | Web Hosting & Cloud Services Platform',
+      title: 'AnantaDrive | Cloud Hosting Infrastructure Platform',
       category: 'Cloud Services & Payments Infrastructure',
       icon: 'fa-solid fa-cloud',
-      desc: 'Contributed to AnantaDrive at Codevirus Security, developing responsive user experiences and cloud resource provisioning dashboards. Integrated automated checkout systems with Razorpay and streamlined API communication.',
+      desc: 'Contributed to AnantaDrive at Codevirus Security, engineering accessible, mobile-first dashboards for cloud resource provisioning. Integrated automated checkout systems via Razorpay and optimized API payload caching.',
       stack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'Razorpay API', 'RESTful Services', 'JavaScript'],
       highlights: [
-        'Developed fluid, mobile-first frontend interfaces with React.js and Tailwind CSS for cloud hosting management.',
-        'Integrated Razorpay payment gateway workflows for seamless recurring subscription checkouts.',
-        'Improved data load times and frontend rendering speed by 18% through optimized API payloads and caching.',
-        'Constructed reusable component hierarchies adhering to modern design tokens and UI accessibility standards.'
+        'Built fluid, responsive front-end interfaces with React.js and Tailwind CSS for cloud server management.',
+        'Integrated Razorpay payment gateway workflows for automated recurring subscription checkouts.',
+        'Improved data fetch times and frontend rendering speed by 18% through optimized JSON payloads and client caching.',
+        'Engineered reusable component hierarchies adhering to strict UI accessibility and component design tokens.'
       ],
       github: null
     },
     'bookwise': {
-      title: 'BookWise | Digital Catalog & Recommendation Portal',
-      category: 'Web Application & Algorithms',
+      title: 'BookWise | Digital Catalog & Discovery Portal',
+      category: 'Full-Stack Web Application & Algorithms',
       icon: 'fa-solid fa-book-open',
-      desc: 'A full-stack book discovery and personalized cataloging platform that helps readers track their reading velocity, rate volumes, and discover new literary works through custom recommendation logic.',
+      desc: 'A full-stack book discovery and personalized reading catalog platform that evaluates reader velocity, user ratings, and literary discovery through custom recommendation algorithms.',
       stack: ['TypeScript', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT Auth'],
       highlights: [
         'Engineered full-stack TypeScript services with React frontend and Express/MongoDB backend.',
@@ -361,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // 5. Project Modal Interaction Logic
+  // 4. Project Modal Interaction Logic
   // ==========================================================================
   const modalBackdrop = document.getElementById('project-modal-backdrop');
   const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -379,15 +247,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const project = projectsData[projectId];
     if (!project) return;
 
-    marioAudio.playPowerup();
+    cyberAudio.playChime();
 
-    // Populate Modal Content
     modalIcon.innerHTML = `<i class="${project.icon}"></i>`;
     modalCategory.textContent = project.category;
     modalTitle.textContent = project.title;
     modalDesc.textContent = project.desc;
 
-    // Populate Tech Badges
     modalStack.innerHTML = '';
     project.stack.forEach(tech => {
       const tag = document.createElement('span');
@@ -396,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
       modalStack.appendChild(tag);
     });
 
-    // Populate Highlights
     modalHighlights.innerHTML = '';
     project.highlights.forEach(highlight => {
       const li = document.createElement('li');
@@ -404,7 +269,6 @@ document.addEventListener('DOMContentLoaded', () => {
       modalHighlights.appendChild(li);
     });
 
-    // Populate GitHub Link if available
     if (modalGithubLink) {
       if (project.github) {
         modalGithubLink.href = project.github;
@@ -414,7 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Populate Live Link if available
     if (modalLiveLink) {
       if (project.live) {
         modalLiveLink.href = project.live;
@@ -424,20 +287,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Open Modal
     modalBackdrop.classList.add('open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeProjectModal() {
-    marioAudio.playBump();
+    cyberAudio.playClick();
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
-  // Attach Click Handlers to All Project Cards
   const projectCards = document.querySelectorAll('.project-card');
   projectCards.forEach(card => {
     const projectId = card.getAttribute('data-project-id');
@@ -468,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // 6. AWS Cloud Captain Event Gallery Modal Logic
+  // 5. AWS Cloud Captain Event Gallery Modal Logic
   // ==========================================================================
   const awsLeadershipCard = document.getElementById('aws-leadership-card');
   const awsGalleryBackdrop = document.getElementById('aws-gallery-modal-backdrop');
@@ -477,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
-    marioAudio.playPowerup();
+    cyberAudio.playChime();
     awsGalleryBackdrop.classList.add('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -485,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
-    marioAudio.playBump();
+    cyberAudio.playClick();
     awsGalleryBackdrop.classList.remove('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -512,7 +373,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Close modals on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (modalBackdrop && modalBackdrop.classList.contains('open')) closeProjectModal();
@@ -522,26 +382,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // 7. General UI Sound Effects (Buttons, Links, Nav)
+  // 6. Tactile Click Haptics for Buttons & Navigation
   // ==========================================================================
-  const primaryButtons = document.querySelectorAll('.btn-primary');
-  primaryButtons.forEach(btn => {
-    btn.addEventListener('click', () => marioAudio.playJump());
-  });
-
-  const secondaryButtons = document.querySelectorAll('.btn-secondary');
-  secondaryButtons.forEach(btn => {
-    btn.addEventListener('click', () => marioAudio.playJump());
-  });
-
-  const navLinks = document.querySelectorAll('.nav-links a');
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => marioAudio.playCoin());
+  const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-links a');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => cyberAudio.playClick());
   });
 
 
   // ==========================================================================
-  // 8. Scroll Reveal Effect (Intersection Observer)
+  // 7. Scroll Reveal Observer
   // ==========================================================================
   const revealElements = document.querySelectorAll('.reveal-el');
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -562,14 +412,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // 9. Mobile Burger Navigation Menu
+  // 8. Mobile Burger Navigation Menu
   // ==========================================================================
   const navToggle = document.getElementById('nav-toggle');
   const navPillContainer = document.getElementById('nav-pill-container');
 
   if (navToggle && navPillContainer) {
     navToggle.addEventListener('click', () => {
-      marioAudio.playBump();
+      cyberAudio.playClick();
       const isVisible = navPillContainer.classList.contains('mobile-visible');
       if (isVisible) {
         navPillContainer.classList.remove('mobile-visible');
@@ -593,14 +443,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================================================
-  // 10. Simpel Experience Card Minimal Arrow Toggle
+  // 9. Simpel Experience Collapsible Toggle
   // ==========================================================================
   const simpelToggleBtn = document.getElementById('simpel-toggle-btn');
   const simpelMoreContent = document.getElementById('simpel-more-content');
 
   if (simpelToggleBtn && simpelMoreContent) {
     simpelToggleBtn.addEventListener('click', () => {
-      marioAudio.playCoin();
+      cyberAudio.playClick();
       const isExpanded = simpelMoreContent.classList.toggle('expanded');
       simpelToggleBtn.classList.toggle('expanded', isExpanded);
       simpelToggleBtn.setAttribute('aria-expanded', isExpanded);
