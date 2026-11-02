@@ -1,6 +1,275 @@
+/* ==========================================================================
+   SUPER MARIO BROS RETRO 8-BIT CLIENT INTERACTIVITY & AUDIO SYNTHESIZER
+   Sneha Gupta Portfolio
+   ========================================================================== */
+
 document.addEventListener('DOMContentLoaded', () => {
-  
-  // 1. Projects Data Store for Interactive Modal
+
+  // ==========================================================================
+  // 1. Web Audio API Retro 8-bit Sound Synthesizer (0ms Latency, 0 External Files)
+  // ==========================================================================
+  class RetroAudio {
+    constructor() {
+      this.ctx = null;
+      // SFX enabled by default; respect user setting in localStorage
+      this.enabled = localStorage.getItem('mario_sfx_enabled') !== 'false';
+    }
+
+    init() {
+      if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    }
+
+    toggle() {
+      this.enabled = !this.enabled;
+      localStorage.setItem('mario_sfx_enabled', this.enabled);
+      if (this.enabled) {
+        this.playCoin();
+      }
+      return this.enabled;
+    }
+
+    // Classic NES Super Mario Bros Coin Sound: B5 (987.77 Hz) -> E6 (1318.51 Hz)
+    playCoin() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(987.77, now);
+        osc.frequency.setValueAtTime(1318.51, now + 0.08);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.setValueAtTime(0.14, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      } catch (e) {
+        // AudioContext silent fail
+      }
+    }
+
+    // Classic Mario Jump: Upward pitch bend (140 Hz -> 580 Hz)
+    playJump() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(580, now + 0.16);
+
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.16);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } catch (e) {}
+    }
+
+    // Power-Up Arpeggio: Rapid ascending notes
+    playPowerup() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const notes = [330, 392, 523, 587, 659, 784, 880, 1046];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.05;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        });
+      } catch (e) {}
+    }
+
+    // Pipe / Warp Enter: Descending tone
+    playPipe() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } catch (e) {}
+    }
+
+    // Block Thud / Bump
+    playBump() {
+      if (!this.enabled) return;
+      this.init();
+      if (!this.ctx) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(200, now);
+        osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+  }
+
+  const marioAudio = new RetroAudio();
+
+  // Audio Toggle Button in HUD
+  const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
+  const sfxState = document.getElementById('sfx-state');
+  const sfxIcon = document.getElementById('sfx-icon');
+
+  function updateSfxButtonUI(enabled) {
+    if (sfxState) sfxState.textContent = enabled ? 'ON' : 'OFF';
+    if (sfxIcon) sfxIcon.textContent = enabled ? '🔊' : '🔇';
+  }
+
+  if (sfxToggleBtn) {
+    updateSfxButtonUI(marioAudio.enabled);
+    sfxToggleBtn.addEventListener('click', () => {
+      const isEnabled = marioAudio.toggle();
+      updateSfxButtonUI(isEnabled);
+    });
+  }
+
+
+  // ==========================================================================
+  // 2. Interactive Mystery & Brick Blocks (Hero Section)
+  // ==========================================================================
+  let currentScore = 84200;
+  let currentCoins = 99;
+  const hudScore = document.getElementById('hud-score');
+  const hudCoins = document.getElementById('hud-coins');
+
+  const interactiveBlocks = document.querySelectorAll('.mario-interactive-block');
+  interactiveBlocks.forEach(block => {
+    block.addEventListener('click', (e) => {
+      // Trigger upward bump animation
+      block.classList.remove('bump');
+      void block.offsetWidth; // Force reflow
+      block.classList.add('bump');
+
+      const isQuestion = block.classList.contains('question');
+
+      if (isQuestion) {
+        // Spawn bouncing coin animation
+        marioAudio.playCoin();
+
+        const rect = block.getBoundingClientRect();
+        const coin = document.createElement('div');
+        coin.className = 'floating-coin-effect';
+        coin.style.left = `${block.offsetLeft + 10}px`;
+        coin.style.top = `${block.offsetTop - 10}px`;
+        block.parentElement.appendChild(coin);
+
+        // Floating score popup (+200)
+        const scorePopup = document.createElement('div');
+        scorePopup.className = 'floating-score-effect';
+        scorePopup.textContent = '+200';
+        scorePopup.style.left = `${block.offsetLeft + 8}px`;
+        scorePopup.style.top = `${block.offsetTop - 15}px`;
+        block.parentElement.appendChild(scorePopup);
+
+        // Update score & coins
+        currentScore += 200;
+        currentCoins += 1;
+        if (hudScore) hudScore.textContent = `SNEHA ${String(currentScore).padStart(6, '0')}`;
+        if (hudCoins) hudCoins.innerHTML = `&times;${currentCoins}`;
+
+        setTimeout(() => {
+          coin.remove();
+          scorePopup.remove();
+        }, 800);
+      } else {
+        // Brick block bump
+        marioAudio.playBump();
+      }
+    });
+  });
+
+
+  // ==========================================================================
+  // 3. Dynamic HUD World Tracking (Scroll Spy)
+  // ==========================================================================
+  const hudWorld = document.getElementById('hud-world');
+  const worldMap = {
+    'home': '1-1',
+    'about': '1-1',
+    'experience': '1-2',
+    'skills': '1-3',
+    'projects': '1-4',
+    'certifications': '1-5',
+    'contact': '1-6'
+  };
+
+  const sections = document.querySelectorAll('section[id]');
+  const worldObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        if (hudWorld && worldMap[id]) {
+          hudWorld.textContent = worldMap[id];
+        }
+      }
+    });
+  }, {
+    threshold: 0.35
+  });
+
+  sections.forEach(section => worldObserver.observe(section));
+
+
+  // ==========================================================================
+  // 4. Projects Data Store for Interactive Modal
+  // ==========================================================================
   const projectsData = {
     'fraudlens': {
       title: 'FraudLens | Fake Review Detection System',
@@ -90,7 +359,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // 2. Project Modal Interaction Logic
+
+  // ==========================================================================
+  // 5. Project Modal Interaction Logic
+  // ==========================================================================
   const modalBackdrop = document.getElementById('project-modal-backdrop');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalDismissBtn = document.getElementById('modal-dismiss-btn');
@@ -106,6 +378,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function openProjectModal(projectId) {
     const project = projectsData[projectId];
     if (!project) return;
+
+    marioAudio.playPowerup();
 
     // Populate Modal Content
     modalIcon.innerHTML = `<i class="${project.icon}"></i>`;
@@ -153,10 +427,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Open Modal
     modalBackdrop.classList.add('open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
   }
 
   function closeProjectModal() {
+    marioAudio.playBump();
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -168,12 +443,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectId = card.getAttribute('data-project-id');
     
     card.addEventListener('click', (e) => {
-      // If user clicked directly on git or live link buttons, let the link open normally
       if (e.target.closest('.git-btn') || e.target.closest('.live-btn')) return;
       openProjectModal(projectId);
     });
 
-    // Keyboard Accessibility (Enter or Space to open)
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -182,11 +455,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Close handlers
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
   if (modalDismissBtn) modalDismissBtn.addEventListener('click', closeProjectModal);
 
-  // Close on backdrop click (outside container)
   if (modalBackdrop) {
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) {
@@ -195,15 +466,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (modalBackdrop && modalBackdrop.classList.contains('open')) closeProjectModal();
-      if (awsGalleryBackdrop && awsGalleryBackdrop.classList.contains('open')) closeAwsGalleryModal();
-    }
-  });
 
-  // 3. AWS Cloud Captain Event Gallery Modal Logic
+  // ==========================================================================
+  // 6. AWS Cloud Captain Event Gallery Modal Logic
+  // ==========================================================================
   const awsLeadershipCard = document.getElementById('aws-leadership-card');
   const awsGalleryBackdrop = document.getElementById('aws-gallery-modal-backdrop');
   const awsGalleryCloseBtn = document.getElementById('aws-gallery-close-btn');
@@ -211,6 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
+    marioAudio.playPowerup();
     awsGalleryBackdrop.classList.add('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -218,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
+    marioAudio.playBump();
     awsGalleryBackdrop.classList.remove('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -244,7 +512,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Scroll Reveal Effect (Intersection Observer)
+  // Close modals on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modalBackdrop && modalBackdrop.classList.contains('open')) closeProjectModal();
+      if (awsGalleryBackdrop && awsGalleryBackdrop.classList.contains('open')) closeAwsGalleryModal();
+    }
+  });
+
+
+  // ==========================================================================
+  // 7. General UI Sound Effects (Buttons, Links, Nav)
+  // ==========================================================================
+  const primaryButtons = document.querySelectorAll('.btn-primary');
+  primaryButtons.forEach(btn => {
+    btn.addEventListener('click', () => marioAudio.playJump());
+  });
+
+  const secondaryButtons = document.querySelectorAll('.btn-secondary');
+  secondaryButtons.forEach(btn => {
+    btn.addEventListener('click', () => marioAudio.playJump());
+  });
+
+  const navLinks = document.querySelectorAll('.nav-links a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => marioAudio.playCoin());
+  });
+
+
+  // ==========================================================================
+  // 8. Scroll Reveal Effect (Intersection Observer)
+  // ==========================================================================
   const revealElements = document.querySelectorAll('.reveal-el');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
@@ -263,12 +561,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  // 5. Mobile Burger Navigation Menu
+  // ==========================================================================
+  // 9. Mobile Burger Navigation Menu
+  // ==========================================================================
   const navToggle = document.getElementById('nav-toggle');
   const navPillContainer = document.getElementById('nav-pill-container');
 
   if (navToggle && navPillContainer) {
     navToggle.addEventListener('click', () => {
+      marioAudio.playBump();
       const isVisible = navPillContainer.classList.contains('mobile-visible');
       if (isVisible) {
         navPillContainer.classList.remove('mobile-visible');
@@ -290,12 +591,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Simpel Experience Card Minimal Arrow Toggle
+
+  // ==========================================================================
+  // 10. Simpel Experience Card Minimal Arrow Toggle
+  // ==========================================================================
   const simpelToggleBtn = document.getElementById('simpel-toggle-btn');
   const simpelMoreContent = document.getElementById('simpel-more-content');
 
   if (simpelToggleBtn && simpelMoreContent) {
     simpelToggleBtn.addEventListener('click', () => {
+      marioAudio.playCoin();
       const isExpanded = simpelMoreContent.classList.toggle('expanded');
       simpelToggleBtn.classList.toggle('expanded', isExpanded);
       simpelToggleBtn.setAttribute('aria-expanded', isExpanded);
