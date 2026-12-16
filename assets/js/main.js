@@ -1,170 +1,33 @@
-/* ==========================================================================
-   CYBER-PIXEL CLIENT INTERACTION CONTROLLER & HAPTIC AUDIO
-   Sneha Gupta Portfolio
-   ========================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
-
-  // ==========================================================================
-  // 1. Web Audio Subtle Micro-Haptics (Default: OFF for office/recruiter politeness)
-  // ==========================================================================
-  class CyberAudio {
-    constructor() {
-      this.ctx = null;
-      // Default to OFF for a quiet, professional browsing experience
-      this.enabled = localStorage.getItem('sfx_enabled') === 'true';
-    }
-
-    init() {
-      if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        this.ctx = new AudioCtx();
-      }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
-      }
-    }
-
-    toggle() {
-      this.enabled = !this.enabled;
-      localStorage.setItem('sfx_enabled', this.enabled ? 'true' : 'false');
-      if (this.enabled) {
-        this.playChime();
-      }
-      return this.enabled;
-    }
-
-    // Soft UI Click (Subtle mechanical key click, 35ms)
-    playClick() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(640, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.035);
-
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.linearRampToValueAtTime(0.001, now + 0.035);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.035);
-      } catch (e) {}
-    }
-
-    // Gentle Accent Chime
-    playChime() {
-      if (!this.enabled) return;
-      this.init();
-      if (!this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(880, now);
-        osc.frequency.setValueAtTime(1174, now + 0.06);
-
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
-      } catch (e) {}
-    }
-  }
-
-  const cyberAudio = new CyberAudio();
-
-  // Audio Toggle Button in HUD
-  const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
-  const sfxState = document.getElementById('sfx-state');
-  const sfxIcon = document.getElementById('sfx-icon');
-
-  function updateSfxButtonUI(enabled) {
-    if (sfxState) sfxState.textContent = enabled ? 'ON' : 'OFF';
-    if (sfxIcon) sfxIcon.textContent = enabled ? '🔊' : '🔇';
-  }
-
-  if (sfxToggleBtn) {
-    updateSfxButtonUI(cyberAudio.enabled);
-    sfxToggleBtn.addEventListener('click', () => {
-      const isEnabled = cyberAudio.toggle();
-      updateSfxButtonUI(isEnabled);
-    });
-  }
-
-
-  // ==========================================================================
-  // 2. Dynamic HUD Section Tracking (Scroll Spy)
-  // ==========================================================================
-  const hudSection = document.getElementById('hud-section');
-  const sectionMap = {
-    'home': '// 00. ROOT',
-    'about': '// 01. PROFILE',
-    'experience': '// 02. EXPERIENCE',
-    'skills': '// 03. CAPABILITIES',
-    'projects': '// 04. SYSTEMS',
-    'certifications': '// 05. ACCREDITATIONS',
-    'contact': '// 06. DISPATCH'
-  };
-
-  const sections = document.querySelectorAll('section[id]');
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        if (hudSection && sectionMap[id]) {
-          hudSection.textContent = sectionMap[id];
-        }
-      }
-    });
-  }, {
-    threshold: 0.3
-  });
-
-  sections.forEach(section => sectionObserver.observe(section));
-
-
-  // ==========================================================================
-  // 3. Projects Data Store for Interactive Modal
-  // ==========================================================================
+  
+  // 1. Projects Data Store for Interactive Modal
   const projectsData = {
     'fraudlens': {
-      title: 'FraudLens | Fake Review Detection Platform',
+      title: 'FraudLens | Fake Review Detection System',
       category: 'AI & Natural Language Processing',
       icon: 'fa-solid fa-shield-halved',
-      desc: 'An AI-driven fake review detection engine engineered to classify deceptive e-commerce feedback. The platform extracts multi-dimensional linguistic signals, assesses sentiment polarity discrepancies, and leverages trained classification models to uphold marketplace trust.',
+      desc: 'An AI-powered fake review detection system engineered to detect fraudulent and deceitful e-commerce customer feedback. The system extracts text features, analyzes sentiment discrepancies, and applies machine learning classification algorithms to safeguard marketplace credibility.',
       stack: ['Python', 'NLP', 'Scikit-learn', 'NLTK', 'Flask', 'MySQL', 'BeautifulSoup', 'Chart.js'],
       highlights: [
-        'Trained and evaluated supervised ML classification pipelines to distinguish authentic customer feedback from spam/synthetic patterns.',
+        'Trained and evaluated supervised ML classification pipelines to distinguish authentic reviews from synthetic/spam patterns.',
         'Engineered custom NLP feature extractors incorporating TF-IDF, n-grams, sentiment polarity, and lexical diversity metrics.',
-        'Integrated automated web scraping crawlers (BeautifulSoup) for live product review extraction and validation.',
-        'Built a high-performance Flask REST API backed by MySQL for persistent logging and verification telemetry.'
+        'Integrated automated web scraping crawlers (BeautifulSoup) for live product review retrieval and evaluation.',
+        'Built a clean Flask REST API backed by MySQL for persistent logging and verification telemetry.'
       ],
       github: 'https://github.com/snehaXgupta/FraudLens'
     },
     'manager-agent': {
-      title: 'Manager Agent | Autonomous AI Workforce Platform',
+      title: 'Manager Agent | AI Workforce & Analytics Suite',
       category: 'Full-Stack & LLM Analytics Integration',
       icon: 'fa-solid fa-robot',
-      desc: 'An enterprise workforce and operations management platform built with PHP Laravel and integrated with local AI inference engines (Ollama running Meta\'s Llama 3.1). Facilitates automated task allocation, workload telemetry, and high-performance relational database synchronization.',
+      desc: 'A comprehensive workforce and operations management platform built with PHP Laravel and enhanced with local AI-driven analytics using Ollama and Meta\'s Llama 3.1 model. Facilitates automated task allocation, productivity analysis, and enterprise database synchronization.',
       stack: ['PHP', 'Laravel', 'MySQL', 'Oracle Database', 'PL/SQL', 'Ollama', 'Llama 3.1', 'Bootstrap', 'AJAX', 'jQuery'],
       highlights: [
-        'Architected an end-to-end Laravel application encompassing requirements analysis, normalized schema design, and modular MVC services.',
-        'Integrated local Ollama inference with Llama 3.1 for automated workforce telemetry and real-time manager workload intelligence.',
-        'Migrated core application schema to Oracle Database, writing custom PL/SQL stored procedures and triggers for audit logging.',
-        'Implemented asynchronous AJAX/jQuery UI components for live monitoring without page reloads.',
-        'Deployed production-ready cloud instance on Render for client evaluation and testing.'
+        'Engineered an end-to-end Laravel application covering requirements analysis, relational schema design, and modular MVC architecture.',
+        'Integrated local Ollama inference with Llama 3.1 for intelligent workforce reporting and automated summary generation.',
+        'Migrated core application schema to Oracle Database and developed custom PL/SQL stored procedures and triggers for optimized reporting logic.',
+        'Implemented responsive AJAX/jQuery UI components for real-time workload monitoring without page refreshes.',
+        'Deployed live production instance on Render cloud platform for real-time access and testing.'
       ],
       github: 'https://github.com/snehaXgupta/manager-agent',
       live: 'https://manager-agent-gedj.onrender.com/'
@@ -173,35 +36,35 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Prahari | Secure Transit & Inventory Sentinel',
       category: 'Production Full-Stack Web Application',
       icon: 'fa-solid fa-map-location-dot',
-      desc: 'A mission-critical journey tracking and inventory sentinel platform built at Simpel Techlabs. Features granular Role-Based Access Control (RBAC), multi-role security checkpoints, and real-time SMS notification gateways for industrial asset transit.',
+      desc: 'A production-grade journey tracking and inventory management platform developed at Simpel Techlabs. Features robust Role-Based Access Control (RBAC), multi-role security checkpoints, and real-time SMS notification gateways for mission-critical operations.',
       stack: ['PHP', 'Laravel', 'MySQL', 'Leaflet JS', 'REST APIs', 'SMS Gateway', 'Bootstrap', 'RBAC Security'],
       highlights: [
-        'Engineered full-stack journey tracking modules with multi-tier role-based authentication and secure session management.',
-        'Integrated real-time transit telemetry, spatial map visualization via Leaflet JS, and coordinate persistence.',
-        'Connected transactional SMS notification gateways for instant delivery alerts and checkpoint incident updates.',
-        'Optimized backend SQL query execution plans and database indexing, minimizing response latency under concurrent load.'
+        'Built and deployed end-to-end full-stack modules with secure authentication and granular role-based permissions.',
+        'Integrated live transit telemetry, map visualization using Leaflet JS, and real-time coordinate logging.',
+        'Connected transactional SMS notification gateways for instant delivery alerts and incident notifications.',
+        'Optimized backend SQL queries and indexing, significantly reducing response latency under multi-tenant load.'
       ],
       github: 'https://github.com/snehaXgupta/prahari-01'
     },
     'anantadrive': {
-      title: 'AnantaDrive | Cloud Hosting Infrastructure Platform',
+      title: 'AnantaDrive | Web Hosting & Cloud Services Platform',
       category: 'Cloud Services & Payments Infrastructure',
       icon: 'fa-solid fa-cloud',
-      desc: 'Contributed to AnantaDrive at Codevirus Security, engineering accessible, mobile-first dashboards for cloud resource provisioning. Integrated automated checkout systems via Razorpay and optimized API payload caching.',
+      desc: 'Contributed to AnantaDrive at Codevirus Security, developing responsive user experiences and cloud resource provisioning dashboards. Integrated automated checkout systems with Razorpay and streamlined API communication.',
       stack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'Razorpay API', 'RESTful Services', 'JavaScript'],
       highlights: [
-        'Built fluid, responsive front-end interfaces with React.js and Tailwind CSS for cloud server management.',
-        'Integrated Razorpay payment gateway workflows for automated recurring subscription checkouts.',
-        'Improved data fetch times and frontend rendering speed by 18% through optimized JSON payloads and client caching.',
-        'Engineered reusable component hierarchies adhering to strict UI accessibility and component design tokens.'
+        'Developed fluid, mobile-first frontend interfaces with React.js and Tailwind CSS for cloud hosting management.',
+        'Integrated Razorpay payment gateway workflows for seamless recurring subscription checkouts.',
+        'Improved data load times and frontend rendering speed by 18% through optimized API payloads and caching.',
+        'Constructed reusable component hierarchies adhering to modern design tokens and UI accessibility standards.'
       ],
       github: null
     },
     'bookwise': {
-      title: 'BookWise | Digital Catalog & Discovery Portal',
-      category: 'Full-Stack Web Application & Algorithms',
+      title: 'BookWise | Digital Catalog & Recommendation Portal',
+      category: 'Web Application & Algorithms',
       icon: 'fa-solid fa-book-open',
-      desc: 'A full-stack book discovery and personalized reading catalog platform that evaluates reader velocity, user ratings, and literary discovery through custom recommendation algorithms.',
+      desc: 'A full-stack book discovery and personalized cataloging platform that helps readers track their reading velocity, rate volumes, and discover new literary works through custom recommendation logic.',
       stack: ['TypeScript', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT Auth'],
       highlights: [
         'Engineered full-stack TypeScript services with React frontend and Express/MongoDB backend.',
@@ -227,10 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-
-  // ==========================================================================
-  // 4. Project Modal Interaction Logic
-  // ==========================================================================
+  // 2. Project Modal Interaction Logic
   const modalBackdrop = document.getElementById('project-modal-backdrop');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalDismissBtn = document.getElementById('modal-dismiss-btn');
@@ -247,13 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const project = projectsData[projectId];
     if (!project) return;
 
-    cyberAudio.playChime();
-
+    // Populate Modal Content
     modalIcon.innerHTML = `<i class="${project.icon}"></i>`;
     modalCategory.textContent = project.category;
     modalTitle.textContent = project.title;
     modalDesc.textContent = project.desc;
 
+    // Populate Tech Badges
     modalStack.innerHTML = '';
     project.stack.forEach(tech => {
       const tag = document.createElement('span');
@@ -262,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalStack.appendChild(tag);
     });
 
+    // Populate Highlights
     modalHighlights.innerHTML = '';
     project.highlights.forEach(highlight => {
       const li = document.createElement('li');
@@ -269,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalHighlights.appendChild(li);
     });
 
+    // Populate GitHub Link if available
     if (modalGithubLink) {
       if (project.github) {
         modalGithubLink.href = project.github;
@@ -278,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Populate Live Link if available
     if (modalLiveLink) {
       if (project.live) {
         modalLiveLink.href = project.live;
@@ -287,27 +150,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Open Modal
     modalBackdrop.classList.add('open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
   }
 
   function closeProjectModal() {
-    cyberAudio.playClick();
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
+  // Attach Click Handlers to All Project Cards
   const projectCards = document.querySelectorAll('.project-card');
   projectCards.forEach(card => {
     const projectId = card.getAttribute('data-project-id');
     
     card.addEventListener('click', (e) => {
+      // If user clicked directly on git or live link buttons, let the link open normally
       if (e.target.closest('.git-btn') || e.target.closest('.live-btn')) return;
       openProjectModal(projectId);
     });
 
+    // Keyboard Accessibility (Enter or Space to open)
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -316,9 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Close handlers
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
   if (modalDismissBtn) modalDismissBtn.addEventListener('click', closeProjectModal);
 
+  // Close on backdrop click (outside container)
   if (modalBackdrop) {
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) {
@@ -327,10 +195,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (modalBackdrop && modalBackdrop.classList.contains('open')) closeProjectModal();
+      if (awsGalleryBackdrop && awsGalleryBackdrop.classList.contains('open')) closeAwsGalleryModal();
+    }
+  });
 
-  // ==========================================================================
-  // 5. AWS Cloud Captain Event Gallery Modal Logic
-  // ==========================================================================
+  // 3. AWS Cloud Captain Event Gallery Modal Logic
   const awsLeadershipCard = document.getElementById('aws-leadership-card');
   const awsGalleryBackdrop = document.getElementById('aws-gallery-modal-backdrop');
   const awsGalleryCloseBtn = document.getElementById('aws-gallery-close-btn');
@@ -338,7 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
-    cyberAudio.playChime();
     awsGalleryBackdrop.classList.add('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -346,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeAwsGalleryModal() {
     if (!awsGalleryBackdrop) return;
-    cyberAudio.playClick();
     awsGalleryBackdrop.classList.remove('open');
     awsGalleryBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -373,26 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (modalBackdrop && modalBackdrop.classList.contains('open')) closeProjectModal();
-      if (awsGalleryBackdrop && awsGalleryBackdrop.classList.contains('open')) closeAwsGalleryModal();
-    }
-  });
-
-
-  // ==========================================================================
-  // 6. Tactile Click Haptics for Buttons & Navigation
-  // ==========================================================================
-  const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .nav-links a');
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => cyberAudio.playClick());
-  });
-
-
-  // ==========================================================================
-  // 7. Scroll Reveal Observer
-  // ==========================================================================
+  // 4. Scroll Reveal Effect (Intersection Observer)
   const revealElements = document.querySelectorAll('.reveal-el');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
@@ -411,15 +263,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  // ==========================================================================
-  // 8. Mobile Burger Navigation Menu
-  // ==========================================================================
+  // 5. Mobile Burger Navigation Menu
   const navToggle = document.getElementById('nav-toggle');
   const navPillContainer = document.getElementById('nav-pill-container');
 
   if (navToggle && navPillContainer) {
     navToggle.addEventListener('click', () => {
-      cyberAudio.playClick();
       const isVisible = navPillContainer.classList.contains('mobile-visible');
       if (isVisible) {
         navPillContainer.classList.remove('mobile-visible');
@@ -441,16 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  // ==========================================================================
-  // 9. Simpel Experience Collapsible Toggle
-  // ==========================================================================
+  // 6. Simpel Experience Card Minimal Arrow Toggle
   const simpelToggleBtn = document.getElementById('simpel-toggle-btn');
   const simpelMoreContent = document.getElementById('simpel-more-content');
 
   if (simpelToggleBtn && simpelMoreContent) {
     simpelToggleBtn.addEventListener('click', () => {
-      cyberAudio.playClick();
       const isExpanded = simpelMoreContent.classList.toggle('expanded');
       simpelToggleBtn.classList.toggle('expanded', isExpanded);
       simpelToggleBtn.setAttribute('aria-expanded', isExpanded);
