@@ -2,91 +2,48 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // 1. Projects Data Store for Interactive Modal
   const projectsData = {
+    'lunarlander-rl': {
+      title: 'LunarLander-RL | Reward Shaping & Robustness Testing',
+      category: 'Reinforcement Learning & AI Safety',
+      icon: 'fa-solid fa-rocket',
+      desc: 'A PPO reinforcement learning research and engineering project trained on Gymnasium LunarLander-v3 (Box2D + Stable-Baselines3) investigating how reward design causes reward hacking, how potential-based reward shaping restores landing performance, and how trained policies degrade under sensor faults.',
+      stack: ['Python', 'PyTorch', 'Stable-Baselines3', 'Gymnasium (Box2D)', 'Gradio', 'Matplotlib', 'TensorBoard', 'GitHub Actions'],
+      highlights: [
+        'Demonstrated reward hacking across 3 seeds × 100 episodes: adding +1/frame for hovering upright cut landing success from 99% to 3% as agents hovered until the 1000-frame time limit.',
+        'Engineered potential-based reward shaping (10 × (γ·φ(s\') - φ(s)) - 0.05) that restored 98% landing success and landed ~16% faster (274 vs 326 mean frames).',
+        'Built an adversarial sensor-fault evaluation suite (Gaussian noise, height offset, frozen vertical velocity), uncovering 0% success across all 6 policies when vertical speed observation freezes.',
+        'Deployed an interactive Gradio demo on Hugging Face Spaces with automated pytest CI verification.'
+      ],
+      github: 'https://github.com/snehaXgupta/lunarlander-rl',
+      live: 'https://huggingface.co/spaces/SnehawithWifi/lunarlander-rl-demo'
+    },
     'fraudlens': {
-      title: 'FraudLens | Fake Review Detection System',
+      title: 'FraudLens (AuthentiX) | AI Fake Review Detection',
       category: 'AI & Natural Language Processing',
       icon: 'fa-solid fa-shield-halved',
-      desc: 'An AI-powered fake review detection system engineered to detect fraudulent and deceitful e-commerce customer feedback. The system extracts text features, analyzes sentiment discrepancies, and applies machine learning classification algorithms to safeguard marketplace credibility.',
-      stack: ['Python', 'NLP', 'Scikit-learn', 'NLTK', 'Flask', 'MySQL', 'BeautifulSoup', 'Chart.js'],
+      desc: 'An AI-powered fake review verification and analytics platform built with Flask, Scikit-learn, and NLTK to detect fraudulent, synthetic, and biased e-commerce reviews across multiple input channels with interactive Chart.js telemetry.',
+      stack: ['Python', 'Flask', 'Gunicorn', 'Scikit-learn', 'TF-IDF', 'NLTK', 'BeautifulSoup4', 'Selenium', 'Chart.js'],
       highlights: [
-        'Trained and evaluated supervised ML classification pipelines to distinguish authentic reviews from synthetic/spam patterns.',
-        'Engineered custom NLP feature extractors incorporating TF-IDF, n-grams, sentiment polarity, and lexical diversity metrics.',
-        'Integrated automated web scraping crawlers (BeautifulSoup) for live product review retrieval and evaluation.',
-        'Built a clean Flask REST API backed by MySQL for persistent logging and verification telemetry.'
+        'Trained a Logistic Regression classification pipeline with TF-IDF vectorization and NLTK stopword/regex preprocessing for high-speed review authenticity scoring.',
+        'Built 4 scanning modes: Manual Text Scanner, live Product URL Crawler (Amazon, Flipkart, eBay via BeautifulSoup/Selenium), Web Speech API Voice Scanner, and parallel Bulk CSV Batch Scanner with downloadable annotated reports.',
+        'Designed a glassmorphic analytics dashboard with Chart.js visualizations, verification logs, and an interactive help chatbot.',
+        'Configured for production deployment on Render using Gunicorn and Procfile.'
       ],
       github: 'https://github.com/snehaXgupta/FraudLens'
     },
-    'manager-agent': {
-      title: 'Manager Agent | AI Workforce & Analytics Suite',
-      category: 'Full-Stack & LLM Analytics Integration',
-      icon: 'fa-solid fa-robot',
-      desc: 'A comprehensive workforce and operations management platform built with PHP Laravel and enhanced with local AI-driven analytics using Ollama and Meta\'s Llama 3.1 model. Facilitates automated task allocation, productivity analysis, and enterprise database synchronization.',
-      stack: ['PHP', 'Laravel', 'MySQL', 'Oracle Database', 'PL/SQL', 'Ollama', 'Llama 3.1', 'Bootstrap', 'AJAX', 'jQuery'],
+    'infrax': {
+      title: 'InfraX | Multi-Cloud Server Management Control Plane',
+      category: 'Cloud Infrastructure & Real-Time Telemetry',
+      icon: 'fa-solid fa-server',
+      desc: 'A full-stack multi-cloud infrastructure control plane and fleet monitoring platform (InfraCloud) featuring a lightweight host telemetry agent, Prometheus metric ingestion, browser-based SSH terminal, RBAC, automated resize workflows, and cost/replication tracking.',
+      stack: ['React 19', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Prometheus', 'WebSockets', 'xterm.js', 'Docker', 'Caddy'],
       highlights: [
-        'Engineered an end-to-end Laravel application covering requirements analysis, relational schema design, and modular MVC architecture.',
-        'Integrated local Ollama inference with Llama 3.1 for intelligent workforce reporting and automated summary generation.',
-        'Migrated core application schema to Oracle Database and developed custom PL/SQL stored procedures and triggers for optimized reporting logic.',
-        'Implemented responsive AJAX/jQuery UI components for real-time workload monitoring without page refreshes.',
-        'Deployed live production instance on Render cloud platform for real-time access and testing.'
+        'Built a custom host agent (infra-agent.js) streaming CPU, memory, disk, uptime, and database replication lag heartbeats, executing only signature-verified catalog operation jobs.',
+        'Integrated live browser SSH access via xterm.js, ssh2, and WebSockets alongside Recharts telemetry dashboards and Prometheus remote-write queries.',
+        'Implemented granular Role-Based Access Control (Platform Admin, DevOps / Infrastructure, Client Admin), encrypted secret storage, audit logging, and threshold alert sweepers.',
+        'Containerized the full control plane stack (App, MongoDB, Prometheus, Caddy reverse proxy) with Docker Compose and automated verification scripts for RBAC, metrics, and resizing.'
       ],
-      github: 'https://github.com/snehaXgupta/manager-agent',
-      live: 'https://manager-agent-gedj.onrender.com/'
-    },
-    'prahari': {
-      title: 'Prahari | Secure Transit & Inventory Sentinel',
-      category: 'Production Full-Stack Web Application',
-      icon: 'fa-solid fa-map-location-dot',
-      desc: 'A production-grade journey tracking and inventory management platform developed at Simpel Techlabs. Features robust Role-Based Access Control (RBAC), multi-role security checkpoints, and real-time SMS notification gateways for mission-critical operations.',
-      stack: ['PHP', 'Laravel', 'MySQL', 'Leaflet JS', 'REST APIs', 'SMS Gateway', 'Bootstrap', 'RBAC Security'],
-      highlights: [
-        'Built and deployed end-to-end full-stack modules with secure authentication and granular role-based permissions.',
-        'Integrated live transit telemetry, map visualization using Leaflet JS, and real-time coordinate logging.',
-        'Connected transactional SMS notification gateways for instant delivery alerts and incident notifications.',
-        'Optimized backend SQL queries and indexing, significantly reducing response latency under multi-tenant load.'
-      ],
-      github: 'https://github.com/snehaXgupta/prahari-01'
-    },
-    'anantadrive': {
-      title: 'AnantaDrive | Web Hosting & Cloud Services Platform',
-      category: 'Cloud Services & Payments Infrastructure',
-      icon: 'fa-solid fa-cloud',
-      desc: 'Contributed to AnantaDrive at Codevirus Security, developing responsive user experiences and cloud resource provisioning dashboards. Integrated automated checkout systems with Razorpay and streamlined API communication.',
-      stack: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'Razorpay API', 'RESTful Services', 'JavaScript'],
-      highlights: [
-        'Developed fluid, mobile-first frontend interfaces with React.js and Tailwind CSS for cloud hosting management.',
-        'Integrated Razorpay payment gateway workflows for seamless recurring subscription checkouts.',
-        'Improved data load times and frontend rendering speed by 18% through optimized API payloads and caching.',
-        'Constructed reusable component hierarchies adhering to modern design tokens and UI accessibility standards.'
-      ],
-      github: null
-    },
-    'bookwise': {
-      title: 'BookWise | Digital Catalog & Recommendation Portal',
-      category: 'Web Application & Algorithms',
-      icon: 'fa-solid fa-book-open',
-      desc: 'A full-stack book discovery and personalized cataloging platform that helps readers track their reading velocity, rate volumes, and discover new literary works through custom recommendation logic.',
-      stack: ['TypeScript', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT Auth'],
-      highlights: [
-        'Engineered full-stack TypeScript services with React frontend and Express/MongoDB backend.',
-        'Designed personal shelf statistics algorithms tracking reading speeds, genres, and milestones.',
-        'Integrated secure JWT user authentication and profile management.',
-        'Implemented responsive search filtering with debounce mechanics over MongoDB collections.'
-      ],
-      github: 'https://github.com/snehaXgupta/Book-Wise'
-    },
-    'acsg': {
-      title: 'Automated Class Schedule Generator',
-      category: 'Constraint Logic & Timetable Algorithms',
-      icon: 'fa-solid fa-calendar-days',
-      desc: 'An algorithmic timetable compiler that eliminates scheduling conflicts for academic institutions. Uses constraint satisfaction rules to balance faculty workloads, room availability, and student period allocations automatically.',
-      stack: ['TypeScript', 'JavaScript (ES6)', 'HTML5', 'CSS Grid', 'Constraint Resolution Algorithms'],
-      highlights: [
-        'Implemented collision-free backtracking and constraint logic to generate balanced semester schedules.',
-        'Created an interactive grid interface enabling instructors to dynamically swap or lock specific period slots.',
-        'Designed export modules for instant printing and JSON schedule serialization.',
-        'Optimized solver performance to handle complex multi-department scheduling constraints in milliseconds.'
-      ],
-      github: 'https://github.com/snehaXgupta/Automated-Class-Schedule-Generator'
+      github: 'https://github.com/snehaXgupta/InfraCloud'
     }
   };
 

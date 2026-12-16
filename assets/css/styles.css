@@ -778,9 +778,15 @@ section {
 /* Projects Section (Lavender Glassmorphic Cards) */
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin-top: 10px;
+}
+
+.project-card--featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(243, 232, 255, 0.72));
+  border-color: var(--accent-lavender-border);
 }
 
 .project-card {

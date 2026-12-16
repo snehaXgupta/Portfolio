@@ -325,7 +325,48 @@
 
       <div class="projects-container">
 
-        <!-- Project 1: FraudLens -->
+        <!-- Project 1: LunarLander-RL -->
+        <div class="project-card" data-project-id="lunarlander-rl" tabindex="0" role="button" aria-haspopup="dialog">
+          <div>
+            <div class="project-card-header">
+              <div class="project-icon-box">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <div class="project-links-direct">
+                <a href="https://huggingface.co/spaces/SnehawithWifi/lunarlander-rl-demo" target="_blank"
+                  class="project-btn-icon live-btn" aria-label="Live Interactive Demo"
+                  title="Launch Live Demo (Hugging Face Spaces)" onclick="event.stopPropagation();"><i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="https://github.com/snehaXgupta/lunarlander-rl" target="_blank" class="project-btn-icon git-btn"
+                  aria-label="GitHub Repository" title="Inspect Code on GitHub" onclick="event.stopPropagation();"><i
+                    class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-badge-tag">Reinforcement Learning &bull; PPO</div>
+              <h3 class="project-title">LunarLander-RL | Reward Shaping</h3>
+              <p class="project-desc">PPO reinforcement learning study on Gymnasium LunarLander-v3 exposing reward
+                hacking (99% &rarr; 3% landing drop), fixing it with potential-based shaping (98% success, 16% faster
+                landings), and testing sensor-fault robustness.</p>
+            </div>
+          </div>
+          <div>
+            <div class="project-stack">
+              <span>Python</span>
+              <span>PyTorch</span>
+              <span>Stable-Baselines3</span>
+              <span>Gymnasium</span>
+              <span>Gradio</span>
+              <span>CI</span>
+            </div>
+            <div class="project-card-cta">
+              <span>Click to view details & architecture</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: FraudLens -->
         <div class="project-card" data-project-id="fraudlens" tabindex="0" role="button" aria-haspopup="dialog">
           <div>
             <div class="project-card-header">
@@ -339,21 +380,21 @@
               </div>
             </div>
             <div class="project-card-body">
-              <div class="project-badge-tag">AI & Machine Learning</div>
+              <div class="project-badge-tag">AI &amp; Natural Language Processing</div>
               <h3 class="project-title">FraudLens | Fake Review Detection</h3>
-              <p class="project-desc">AI-powered fake review detection platform utilizing Natural Language Processing
-                and Scikit-learn classification models to analyze suspicious e-commerce patterns and eliminate
-                fraudulent feedback.</p>
+              <p class="project-desc">Multi-modal fake review verification platform combining TF-IDF &amp; Logistic
+                Regression, live Amazon/Flipkart/eBay URL scraping, Web Speech voice scanning, and parallel bulk CSV
+                batch auditing.</p>
             </div>
           </div>
           <div>
             <div class="project-stack">
               <span>Python</span>
-              <span>NLP</span>
-              <span>Scikit-Learn</span>
               <span>Flask</span>
-              <span>MySQL</span>
+              <span>Scikit-Learn</span>
               <span>NLTK</span>
+              <span>BeautifulSoup</span>
+              <span>Chart.js</span>
             </div>
             <div class="project-card-cta">
               <span>Click to view details & architecture</span>
@@ -362,175 +403,35 @@
           </div>
         </div>
 
-        <!-- Project 2: Manager Agent -->
-        <div class="project-card" data-project-id="manager-agent" tabindex="0" role="button" aria-haspopup="dialog">
+        <!-- Project 3: InfraX -->
+        <div class="project-card" data-project-id="infrax" tabindex="0" role="button" aria-haspopup="dialog">
           <div>
             <div class="project-card-header">
               <div class="project-icon-box">
-                <i class="fa-solid fa-robot"></i>
+                <i class="fa-solid fa-server"></i>
               </div>
               <div class="project-links-direct">
-                <a href="https://manager-agent-gedj.onrender.com/" target="_blank" class="project-btn-icon live-btn"
-                  aria-label="Live Deployed Application" title="Launch Live App (Render)" onclick="event.stopPropagation();"><i
-                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                <a href="https://github.com/snehaXgupta/manager-agent" target="_blank" class="project-btn-icon git-btn"
+                <a href="https://github.com/snehaXgupta/InfraCloud" target="_blank" class="project-btn-icon git-btn"
                   aria-label="GitHub Repository" title="Inspect Code on GitHub" onclick="event.stopPropagation();"><i
                     class="fa-brands fa-github"></i></a>
               </div>
             </div>
             <div class="project-card-body">
-              <div class="project-badge-tag">Full-Stack & LLM Analytics</div>
-              <h3 class="project-title">Manager Agent | AI Workforce Platform</h3>
-              <p class="project-desc">Workforce management suite with integrated Ollama (Llama 3.1) AI analytics, Oracle
-                Database schema migration, and custom PL/SQL stored procedures for real-time workload intelligence.</p>
+              <div class="project-badge-tag">Cloud Control Plane &amp; Telemetry</div>
+              <h3 class="project-title">InfraX | Multi-Cloud Control Plane</h3>
+              <p class="project-desc">Centralized infrastructure control plane featuring a custom host telemetry agent,
+                Prometheus metrics, browser SSH terminal (xterm.js), signed operation jobs, RBAC, cost tracking, and
+                threshold alerting.</p>
             </div>
           </div>
           <div>
             <div class="project-stack">
-              <span>PHP</span>
-              <span>Laravel</span>
-              <span>Ollama</span>
-              <span>Llama 3.1</span>
-              <span>Oracle DB</span>
-              <span>PL/SQL</span>
-              <span>AJAX</span>
-            </div>
-            <div class="project-card-cta">
-              <span>Click to view details & architecture</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Prahari -->
-        <div class="project-card" data-project-id="prahari" tabindex="0" role="button" aria-haspopup="dialog">
-          <div>
-            <div class="project-card-header">
-              <div class="project-icon-box">
-                <i class="fa-solid fa-map-location-dot"></i>
-              </div>
-              <div class="project-links-direct">
-                <a href="https://github.com/snehaXgupta/prahari-01" target="_blank" class="project-btn-icon git-btn"
-                  aria-label="GitHub Repository" title="Inspect Code on GitHub" onclick="event.stopPropagation();"><i
-                    class="fa-brands fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-badge-tag">Production Web App</div>
-              <h3 class="project-title">Prahari | Secure Transit & Inventory Sentinel</h3>
-              <p class="project-desc">Full-stack web application featuring secure RBAC authentication, inventory
-                management workflows, SMS notification gateway triggers, and real-time transit coordinate telemetry.</p>
-            </div>
-          </div>
-          <div>
-            <div class="project-stack">
-              <span>PHP</span>
-              <span>Laravel</span>
-              <span>MySQL</span>
-              <span>REST APIs</span>
-              <span>Leaflet JS</span>
-              <span>Bootstrap</span>
-            </div>
-            <div class="project-card-cta">
-              <span>Click to view details & architecture</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: AnantaDrive -->
-        <div class="project-card" data-project-id="anantadrive" tabindex="0" role="button" aria-haspopup="dialog">
-          <div>
-            <div class="project-card-header">
-              <div class="project-icon-box">
-                <i class="fa-solid fa-cloud"></i>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-badge-tag">Cloud Services & Payment</div>
-              <h3 class="project-title">AnantaDrive | Cloud Hosting Platform</h3>
-              <p class="project-desc">Web hosting and cloud services interface engineered in React.js and Tailwind CSS
-                with Node.js/Express backend, Razorpay payment gateway integration, and 18% load speed boost.</p>
-            </div>
-          </div>
-          <div>
-            <div class="project-stack">
-              <span>React.js</span>
-              <span>Tailwind CSS</span>
+              <span>React 19</span>
               <span>Node.js</span>
-              <span>Express.js</span>
-              <span>Razorpay</span>
-              <span>REST API</span>
-            </div>
-            <div class="project-card-cta">
-              <span>Click to view details & architecture</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: BookWise -->
-        <div class="project-card" data-project-id="bookwise" tabindex="0" role="button" aria-haspopup="dialog">
-          <div>
-            <div class="project-card-header">
-              <div class="project-icon-box">
-                <i class="fa-solid fa-book-open"></i>
-              </div>
-              <div class="project-links-direct">
-                <a href="https://github.com/snehaXgupta/Book-Wise" target="_blank" class="project-btn-icon git-btn"
-                  aria-label="GitHub Repository" title="Inspect Code on GitHub" onclick="event.stopPropagation();"><i
-                    class="fa-brands fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-badge-tag">Web App & Recommendations</div>
-              <h3 class="project-title">BookWise | Catalog & Recommender</h3>
-              <p class="project-desc">Digital book cataloging and recommender portal with dynamic reading habit metrics,
-                user ratings, and tailored discovery algorithms over a full-stack TypeScript stack.</p>
-            </div>
-          </div>
-          <div>
-            <div class="project-stack">
-              <span>TypeScript</span>
-              <span>React</span>
-              <span>Node.js</span>
-              <span>Express</span>
               <span>MongoDB</span>
-            </div>
-            <div class="project-card-cta">
-              <span>Click to view details & architecture</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6: Automated Class Schedule Generator -->
-        <div class="project-card" data-project-id="acsg" tabindex="0" role="button" aria-haspopup="dialog">
-          <div>
-            <div class="project-card-header">
-              <div class="project-icon-box">
-                <i class="fa-solid fa-calendar-days"></i>
-              </div>
-              <div class="project-links-direct">
-                <a href="https://github.com/snehaXgupta/Automated-Class-Schedule-Generator" target="_blank"
-                  class="project-btn-icon git-btn" aria-label="GitHub Repository" title="Inspect Code on GitHub"
-                  onclick="event.stopPropagation();"><i class="fa-brands fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-badge-tag">Algorithms & Logic</div>
-              <h3 class="project-title">Class Schedule Generator</h3>
-              <p class="project-desc">Constraint-satisfaction timetable generation engine with conflict resolution
-                algorithms designed to optimize institutional room and faculty workloads automatically.</p>
-            </div>
-          </div>
-          <div>
-            <div class="project-stack">
-              <span>TypeScript</span>
-              <span>JavaScript</span>
-              <span>HTML5</span>
-              <span>CSS Grid</span>
-              <span>Algorithms</span>
+              <span>Prometheus</span>
+              <span>xterm.js</span>
+              <span>Docker</span>
             </div>
             <div class="project-card-cta">
               <span>Click to view details & architecture</span>
