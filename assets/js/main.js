@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Demonstrated reward hacking across 3 seeds × 100 episodes: adding +1/frame for hovering upright cut landing success from 99% to 3% as agents hovered until the 1000-frame time limit.',
         'Engineered potential-based reward shaping (10 × (γ·φ(s\') - φ(s)) - 0.05) that restored 98% landing success and landed ~16% faster (274 vs 326 mean frames).',
         'Built an adversarial sensor-fault evaluation suite (Gaussian noise, height offset, frozen vertical velocity), uncovering 0% success across all 6 policies when vertical speed observation freezes.',
-        'Deployed an interactive Gradio demo on Hugging Face Spaces with automated pytest CI verification.'
+        'Deployed an interactive Gradio demo on Hugging Face Spaces and automated Pytest and pip-audit checks in GitHub Actions CI.'
       ],
       github: 'https://github.com/snehaXgupta/lunarlander-rl',
       live: 'https://huggingface.co/spaces/SnehawithWifi/lunarlander-rl-demo'
